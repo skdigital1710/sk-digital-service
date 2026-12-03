@@ -564,7 +564,7 @@ function Header({
               onChange={e =>
                 setSearch(e.target.value)
               }
-              placeholder="Search jobs, schemes, services..."
+              placeholder="Search..." aria-label="Search jobs, schemes and services"
             />
           </div>
 
