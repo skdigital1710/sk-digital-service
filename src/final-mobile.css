@@ -110,3 +110,20 @@ table{min-width:620px}
 .content-layout{grid-template-columns:minmax(0,1fr) 245px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Final viewport polish from 400px device screenshot */
+@media(max-width:800px){
+  .site-header .head-search{flex:1 1 92px!important;max-width:132px!important}
+  .site-header .head-search input{font-size:11px!important}
+  .countdown-card{padding:12px!important}
+  .countdown-card h3{font-size:clamp(19px,4.9vw,23px)!important;line-height:1.18!important;margin:8px 0 5px!important}
+  .countdown-card>p{font-size:10px!important;line-height:1.35!important;margin-bottom:8px!important}
+  .count-boxes{gap:4px!important}
+  .count-boxes>div{padding:6px 2px!important}
+  .count-boxes b{font-size:11px!important}
+  .count-boxes small{font-size:7px!important}
+  .miss-strip{min-height:38px!important;padding:6px!important;margin-top:7px!important}
+  .wa-hero{min-height:40px!important;margin-top:6px!important;padding:6px 8px!important}
+  .wa-hero b{font-size:9px!important}
+  .wa-hero small{font-size:7px!important}
+}
