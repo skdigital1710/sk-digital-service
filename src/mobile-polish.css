@@ -179,3 +179,29 @@
     max-width: 104px !important;
   }
 }
+
+
+/* Mobile ad rail belongs after page content in normal flow.
+   A fixed overlay was covering job actions near the bottom of the viewport. */
+@media (max-width: 800px) {
+  .global-ad-shell {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .global-ad-shell .global-ad-content {
+    order: 1 !important;
+  }
+  .global-ad-shell .global-ad-rail {
+    order: 2 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    height: 56px !important;
+    margin: 12px auto calc(14px + env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+  }
+  .global-ad-shell .global-ad-rail.is-open {
+    height: min(58dvh, 440px) !important;
+  }
+}
