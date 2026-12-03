@@ -1,0 +1,1340 @@
+/*
+ * SK DIGITAL SERVICE — Mobile-first responsive refinement
+ * Loaded after the existing stylesheets so these scoped rules correct
+ * accumulated breakpoint overrides without changing the desktop design.
+ */
+
+/* Shared responsive foundations */
+.public-site,
+.global-ad-shell,
+.admin-app {
+  min-width: 0;
+}
+.public-site *,
+.global-ad-shell *,
+.admin-app * {
+  min-width: 0;
+}
+.public-site img,
+.admin-app img {
+  max-width: 100%;
+}
+.public-site button,
+.public-site a,
+.admin-app button,
+.admin-app a,
+.admin-app input,
+.admin-app select,
+.admin-app textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+.public-site :focus-visible,
+.admin-app :focus-visible {
+  outline: 3px solid rgba(7, 94, 215, .28);
+  outline-offset: 2px;
+}
+
+/* Tablet and compact laptop: keep the desktop navigation from wrapping awkwardly. */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .site-header .header-inner {
+    flex-wrap: nowrap;
+    gap: 9px;
+  }
+  .site-header .brand {
+    min-width: 155px;
+    gap: 7px;
+  }
+  .site-header .brand .sk-logo {
+    width: 46px;
+    height: 46px;
+  }
+  .site-header .brand > span {
+    font-size: 10px;
+  }
+  .site-header .brand small {
+    font-size: 7px;
+  }
+  .site-header .nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+  }
+  .site-header .nav a {
+    padding: 8px 5px;
+    font-size: 9px;
+  }
+  .site-header .head-search {
+    width: 132px;
+    flex: 0 1 132px;
+  }
+  .site-header .header-tools {
+    gap: 5px;
+  }
+}
+
+/* Mobile public experience */
+@media (max-width: 800px) {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .public-site .shell,
+  .detail-reference-page .shell {
+    width: calc(100% - 28px);
+    max-width: 100%;
+  }
+
+  .site-header {
+    height: auto !important;
+    min-height: 62px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow: visible;
+  }
+  .site-header .header-inner {
+    position: relative;
+    min-height: 62px;
+    height: auto !important;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .site-header .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 48%;
+    gap: 7px;
+  }
+  .site-header .brand .sk-logo {
+    width: 46px !important;
+    height: 46px !important;
+    flex: 0 0 46px;
+    object-fit: contain;
+  }
+  .site-header .brand > span {
+    min-width: 0;
+    font-size: clamp(9px, 2.5vw, 12px);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .site-header .brand small {
+    display: none !important;
+  }
+  .site-header .header-tools {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+  }
+  .site-header .head-search {
+    flex: 0 1 190px;
+    width: clamp(92px, 30vw, 190px) !important;
+    min-width: 0;
+    height: 36px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .site-header .head-search svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+  }
+  .site-header .head-search input {
+    width: 100%;
+    min-width: 0;
+    font-size: 11px !important;
+  }
+  .site-header .theme-toggle,
+  .site-header .mobile-menu {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .site-header .header-cta {
+    display: none !important;
+  }
+  .site-header .mobile-menu {
+    display: grid !important;
+  }
+  .site-header .nav {
+    display: none !important;
+  }
+  .site-header .nav.open {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    z-index: 120;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    max-height: min(70vh, 460px);
+    overflow-y: auto;
+    padding: 9px;
+    border: 1px solid #d8e6f7;
+    border-radius: 16px;
+    background: rgba(255,255,255,.98);
+    box-shadow: 0 18px 45px rgba(7,43,91,.20);
+    backdrop-filter: blur(18px);
+  }
+  .site-header .nav.open a {
+    min-height: 44px;
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .site-header .nav.open a:active {
+    background: #eaf3ff;
+  }
+
+  .hero-section {
+    overflow: hidden;
+  }
+  .hero-grid {
+    width: calc(100% - 28px);
+    min-height: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 20px 0 16px !important;
+  }
+  .hero-copy {
+    min-width: 0;
+    padding: 2px 0;
+  }
+  .hero-copy h1 {
+    max-width: 16ch;
+    font-size: clamp(25px, 6vw, 34px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.7px;
+    overflow-wrap: anywhere;
+  }
+  .hero-copy p {
+    max-width: 58ch;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+  .hero-badge {
+    font-size: 10px;
+  }
+  .trust-row {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .trust-row span {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+  .hero-grid > div:last-child {
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  .hero-grid .hero-illustration {
+    width: min(100%, 480px) !important;
+    max-width: 100%;
+    margin: 7px auto 8px !important;
+  }
+  .countdown-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+  }
+
+  .category-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: 8px !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 14px !important;
+    padding: 4px 14px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .category-row button {
+    flex: 0 0 122px;
+    min-width: 122px !important;
+    min-height: 58px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 9px 10px !important;
+    scroll-snap-align: start;
+    border: 1px solid #dce8f6;
+    border-radius: 13px;
+    background: #fff;
+    text-align: left;
+  }
+  .category-row button span {
+    flex: 0 0 34px;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+  }
+  .category-row button b {
+    font-size: 10px !important;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .content-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    align-items: start;
+  }
+  .jobs-panel,
+  .side-panel {
+    width: 100%;
+    min-width: 0;
+  }
+  .jobs-panel {
+    border-radius: 16px;
+  }
+  .panel-heading {
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+  }
+  .panel-heading h2 {
+    font-size: clamp(18px, 4vw, 22px) !important;
+    line-height: 1.2;
+  }
+  .panel-heading p {
+    font-size: 10px !important;
+    line-height: 1.45;
+  }
+  .panel-heading > button,
+  .view-all-btn {
+    flex: 0 0 auto;
+    font-size: 11px !important;
+  }
+  .job-list-card {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    text-align: left;
+  }
+  .job-logo-wrap {
+    width: 76px;
+    min-width: 0;
+  }
+  .job-logo-wrap .thumb-fallback,
+  .job-logo-wrap .thumb-image,
+  .job-logo-wrap .org-logo-thumb {
+    width: 72px;
+    height: 62px;
+    border-radius: 10px;
+  }
+  .job-main-copy {
+    min-width: 0;
+  }
+  .job-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 5px 7px;
+  }
+  .job-title-row h3 {
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: 13px !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .job-title-row > span {
+    font-size: 8px;
+    white-space: normal;
+  }
+  .job-meta {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    margin-top: 7px !important;
+    font-size: 9px !important;
+    line-height: 1.45;
+  }
+  .job-meta span {
+    display: inline !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .job-meta i {
+    display: inline-block !important;
+    height: 10px;
+  }
+  .job-card-action {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 10px;
+    width: 100%;
+    padding-top: 9px;
+    border-top: 1px solid #edf2f8;
+  }
+  .days-pill {
+    font-size: 9px;
+    padding: 6px 9px;
+  }
+  .apply-mini {
+    min-height: 36px;
+    font-size: 11px;
+  }
+  .job-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .job-stat-box {
+    min-width: 0;
+    padding: 6px;
+  }
+  .job-stat-box small {
+    font-size: 6px;
+  }
+  .job-stat-box b {
+    font-size: 8px;
+  }
+
+  .side-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+  }
+  .quick-links,
+  .follow-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+  .quick-links a,
+  .follow-btn {
+    min-height: 42px;
+    font-size: 11px;
+  }
+
+  .promo-row,
+  .promo-bottom {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px;
+  }
+  .promotion-card {
+    min-height: 125px !important;
+    max-height: 190px;
+  }
+  .promotion-card > img {
+    min-height: 125px;
+  }
+  .promo-overlay {
+    padding: 30px 12px 11px;
+  }
+  .promo-overlay h3 {
+    font-size: 14px;
+  }
+  .promo-overlay p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .products-showcase.products-featured-only {
+    width: calc(100% - 28px) !important;
+    margin: 14px auto 20px !important;
+    border-radius: 18px;
+  }
+  .products-featured-heading {
+    align-items: flex-start;
+    gap: 7px;
+    padding: 13px 14px;
+  }
+  .products-featured-heading h2 {
+    font-size: 19px !important;
+  }
+  .products-featured-heading > b {
+    max-width: 42%;
+    font-size: 10px !important;
+    text-align: right;
+  }
+  .featured-product-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0;
+  }
+  .featured-product-card .store-product-art {
+    height: clamp(155px, 48vw, 210px) !important;
+    min-height: 0;
+    padding: 12px;
+  }
+  .featured-product-card .store-product-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .featured-product-card .store-product-copy {
+    padding: 16px !important;
+  }
+  .featured-product-card .store-product-copy h3 {
+    font-size: 18px !important;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .featured-product-card .store-product-copy p {
+    font-size: 12px !important;
+    line-height: 1.55;
+  }
+  .featured-product-card .store-product-buy {
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .featured-product-card .store-product-buy strong {
+    font-size: 20px !important;
+  }
+  .featured-product-card .explore-products-cta {
+    min-height: 42px;
+    padding: 11px 15px !important;
+    font-size: 12px;
+  }
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .store-product-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .store-product-art {
+    height: 170px;
+  }
+  .store-product-copy {
+    padding: 13px;
+  }
+  .store-product-copy h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .store-product-copy p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .store-product-buy {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .store-product-buy strong {
+    font-size: 17px;
+  }
+  .store-product-buy a {
+    min-height: 38px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+  .products-view-all {
+    min-height: 44px;
+    margin-top: 18px;
+  }
+
+  .why-strip {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+  .why-strip > div {
+    font-size: 11px;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px;
+    padding: 24px 0;
+  }
+  .footer-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .copyright-row {
+    flex-wrap: wrap;
+    line-height: 1.6;
+    font-size: 9px;
+  }
+
+  .all-products-page {
+    padding: 22px 14px;
+  }
+  .all-products-heading h1 {
+    font-size: clamp(25px, 7vw, 34px);
+    line-height: 1.12;
+  }
+
+  /* Detail pages */
+  .detail-reference-page .detail-head-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 58px;
+    height: auto;
+  }
+  .detail-reference-page .detail-head-inner .sk-logo {
+    width: 104px !important;
+    max-width: 100%;
+    height: 42px;
+  }
+  .detail-reference-page .back-btn {
+    min-height: 40px;
+    padding: 0 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .detail-reference-page .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .detail-reference-page .detail-main {
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
+  .ref-hero {
+    min-width: 0;
+    padding: 15px !important;
+    border-radius: 17px;
+    gap: 12px;
+  }
+  .ref-hero h1 {
+    font-size: clamp(23px, 6vw, 29px) !important;
+    line-height: 1.08;
+    letter-spacing: -.6px;
+    overflow-wrap: anywhere;
+  }
+  .ref-hero-art {
+    width: 100%;
+    max-width: 100%;
+    height: 190px !important;
+  }
+  .ref-hero-summary {
+    position: static !important;
+    width: 100%;
+    margin-top: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ref-hero-summary div {
+    min-width: 0;
+    padding: 8px 5px 8px 27px !important;
+    min-height: 55px;
+  }
+  .ref-hero-summary svg {
+    left: 6px;
+    top: 18px;
+    width: 15px;
+    height: 15px;
+  }
+  .ref-hero-summary small {
+    font-size: 7px;
+  }
+  .ref-hero-summary b {
+    font-size: 8px !important;
+    overflow-wrap: anywhere;
+  }
+  .ref-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+  }
+  .ref-detail-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ref-overview-row {
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  }
+  .ref-elig-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ref-apply-card,
+  .ref-quick-card,
+  .detail-reference-page .share-card {
+    margin-bottom: 11px;
+  }
+
+  /* Reserve room for the fixed ad rail so it never covers the last content row. */
+  .global-ad-content {
+    padding-bottom: 72px;
+  }
+  /* Site-wide advertisement rail stays out of the reading flow. */
+  .global-ad-rail {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 50px;
+    padding: 7px 10px;
+    border-radius: 14px;
+  }
+  .global-ad-rail-head {
+    min-height: 34px;
+    padding: 0 !important;
+    font-size: 9px;
+  }
+  .global-ad-rail-head button {
+    display: grid !important;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+  }
+  .global-ad-rail-window {
+    display: none;
+  }
+  .global-ad-rail.is-open {
+    height: min(56dvh, 420px) !important;
+  }
+  .global-ad-rail.is-open .global-ad-rail-window {
+    display: block;
+    min-height: 0;
+    margin-top: 8px;
+  }
+  .global-ad-rail-card {
+    min-height: 150px;
+  }
+  .global-ad-rail-card .promotion-card {
+    height: 150px;
+  }
+  .sk-ad-popup-backdrop {
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .sk-ad-popup {
+    width: 100%;
+    max-width: 480px;
+    max-height: 84dvh;
+    border-radius: 18px;
+  }
+  .sk-ad-popup > img {
+    max-height: 210px;
+  }
+  .sk-ad-popup-copy {
+    padding: 17px;
+  }
+  .sk-ad-popup-copy h2 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .site-header .brand {
+    max-width: 46%;
+  }
+  .site-header .brand .sk-logo {
+    width: 40px !important;
+    height: 40px !important;
+    flex-basis: 40px;
+  }
+  .site-header .brand > span {
+    font-size: 9px;
+  }
+  .site-header .header-tools {
+    gap: 4px;
+  }
+  .site-header .head-search {
+    width: clamp(84px, 27vw, 112px) !important;
+    flex-basis: clamp(84px, 27vw, 112px);
+    height: 34px;
+    padding: 0 7px;
+  }
+  .site-header .head-search input {
+    font-size: 10px !important;
+  }
+  .site-header .theme-toggle,
+  .site-header .mobile-menu {
+    width: 33px;
+    height: 33px;
+    flex-basis: 33px;
+  }
+  .panel-heading {
+    padding: 12px 11px;
+  }
+  .panel-heading h2 {
+    font-size: 17px !important;
+  }
+  .panel-heading > button,
+  .view-all-btn {
+    font-size: 10px !important;
+  }
+  .job-list-card {
+    grid-template-columns: 64px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+  .job-logo-wrap {
+    width: 64px;
+  }
+  .job-logo-wrap .thumb-fallback,
+  .job-logo-wrap .thumb-image,
+  .job-logo-wrap .org-logo-thumb {
+    width: 62px;
+    height: 56px;
+  }
+  .job-title-row h3 {
+    font-size: 12px !important;
+  }
+  .job-meta {
+    font-size: 8px !important;
+    gap: 3px 6px;
+  }
+  .job-stats {
+    gap: 3px;
+  }
+  .job-stat-box {
+    padding: 5px 4px;
+  }
+  .job-stat-box small {
+    font-size: 5.5px;
+  }
+  .job-stat-box b {
+    font-size: 7px;
+  }
+  .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .store-product-art {
+    height: 205px;
+  }
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ref-hero-summary div {
+    padding-left: 24px !important;
+  }
+  .ref-hero-summary small {
+    font-size: 6px;
+  }
+  .ref-hero-summary b {
+    font-size: 7px !important;
+  }
+  .ref-elig-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Admin: responsive shell, navigation, tables, forms and settings */
+@media (max-width: 900px) {
+  .admin-app {
+    display: block;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
+  }
+  .admin-sidebar {
+    width: min(290px, 86vw);
+    max-width: 86vw;
+    z-index: 120;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 12px;
+  }
+  .mobile-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(3, 16, 39, .58);
+    backdrop-filter: blur(3px);
+  }
+  .admin-main {
+    width: 100% !important;
+    min-width: 0;
+    margin-left: 0 !important;
+  }
+  .admin-topbar {
+    min-height: 68px;
+    height: auto;
+    gap: 10px;
+    padding: 10px 14px !important;
+    flex-wrap: nowrap;
+  }
+  .admin-topbar > div:first-of-type {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .admin-topbar h1 {
+    font-size: clamp(17px, 3vw, 22px);
+    overflow-wrap: anywhere;
+  }
+  .admin-top-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+  .admin-top-actions .icon-button {
+    display: grid !important;
+  }
+  .admin-content {
+    width: 100%;
+    max-width: 1500px;
+    padding: 16px !important;
+  }
+  .welcome {
+    gap: 14px;
+    border-radius: 20px;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    min-width: 0;
+    padding: 14px;
+  }
+  .stat-card strong {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px;
+  }
+  .promo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+  }
+  .settings-form,
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .settings-card-wide {
+    grid-column: auto !important;
+  }
+  .settings-fields.two-col,
+  .settings-switch-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .settings-hero {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .settings-save-top {
+    width: 100%;
+    justify-content: center;
+  }
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap table {
+    min-width: 720px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .filters .search {
+    flex: 1 1 190px;
+    min-width: 0;
+  }
+  .filters select {
+    min-height: 40px;
+  }
+  .builder-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .builder-section:last-child {
+    grid-column: auto !important;
+  }
+  .builder-modal,
+  .promotion-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+}
+
+/* Small admin screens */
+@media (max-width: 520px) {
+  .admin-topbar {
+    gap: 7px;
+    padding: 9px 10px !important;
+  }
+  .admin-topbar .mobile-menu {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .admin-topbar > div:first-of-type > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .admin-topbar h1 {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .admin-top-actions .icon-button {
+    display: none !important;
+  }
+  .admin-add-button,
+  .admin-primary-button {
+    min-height: 40px;
+    padding: 9px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .admin-content {
+    padding: 10px !important;
+  }
+  .welcome {
+    padding: 17px;
+    border-radius: 17px;
+  }
+  .welcome h2 {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .welcome p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .stat-card {
+    padding: 11px;
+    border-radius: 14px;
+  }
+  .stat-card strong {
+    font-size: 21px;
+  }
+  .stat-card span {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+  .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+  .panel-head h3 {
+    font-size: 17px;
+  }
+  .filters {
+    width: 100%;
+    flex-direction: column;
+  }
+  .filters .search,
+  .filters select {
+    width: 100%;
+    min-height: 42px;
+  }
+  .filters .search input {
+    width: 100%;
+    min-width: 0;
+  }
+  .promo-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 11px;
+    gap: 11px;
+  }
+  .settings-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .settings-hero h2 {
+    font-size: 22px;
+  }
+  .settings-actions {
+    align-items: stretch;
+  }
+  .settings-actions .admin-primary-button {
+    width: 100%;
+  }
+  .builder-modal form,
+  .promotion-modal form {
+    padding: 13px !important;
+  }
+  .modal-header {
+    padding: 14px !important;
+  }
+  .modal-header h2 {
+    font-size: 18px;
+  }
+  .builder-section {
+    padding: 13px;
+  }
+  .builder-section input,
+  .builder-section textarea,
+  .builder-section select,
+  .promotion-modal input,
+  .promotion-modal textarea,
+  .promotion-modal select,
+  .settings-card input,
+  .settings-card textarea {
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .two,
+  .three {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .switches {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .modal-actions {
+    flex-wrap: wrap;
+    justify-content: stretch;
+    gap: 8px;
+  }
+  .modal-actions > button {
+    flex: 1 1 100%;
+    min-height: 42px;
+  }
+  .toast {
+    left: 10px;
+    right: 10px;
+    top: 78px;
+    width: auto;
+    max-width: calc(100vw - 20px);
+  }
+}
+
+/* Very narrow devices and reduced-motion accessibility */
+@media (max-width: 360px) {
+  .site-header .brand {
+    max-width: 44%;
+  }
+  .site-header .brand > span {
+    font-size: 8px;
+  }
+  .site-header .head-search {
+    width: 82px !important;
+    flex-basis: 82px;
+  }
+  .site-header .head-search input {
+    font-size: 9px !important;
+  }
+  .site-header .theme-toggle {
+    display: none;
+  }
+  .site-header .mobile-menu {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  .admin-topbar h1 {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site *,
+  .global-ad-shell *,
+  .admin-app * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE HOMEPAGE LAYOUT — targeted structural correction
+   The hero contains three real content blocks: copy, featured
+   product, and countdown. Keep decorative laptop artwork desktop-only.
+   ========================================================= */
+@media (max-width: 800px) {
+  .public-site .hero-section {
+    padding: 0;
+  }
+  .public-site .hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 18px 0 16px !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+  }
+  .public-site .hero-copy {
+    padding: 0 !important;
+  }
+  .public-site .hero-copy h1 {
+    max-width: 18ch;
+    margin: 10px 0 7px !important;
+    font-size: clamp(26px, 6.5vw, 34px) !important;
+    line-height: 1.08 !important;
+  }
+  .public-site .trust-row {
+    margin-top: 10px !important;
+    gap: 6px !important;
+  }
+  .public-site .hero-illustration {
+    display: contents !important;
+  }
+  .public-site .hero-illustration > :not(.hero-floating-product) {
+    display: none !important;
+  }
+  .public-site .hero-floating-product {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    width: 100% !important;
+    min-height: 88px !important;
+    padding: 10px 13px !important;
+    margin: 0 !important;
+    display: flex !important;
+    order: initial;
+    border-radius: 17px !important;
+    box-shadow: 0 8px 22px rgba(0, 25, 75, .18) !important;
+  }
+  .public-site .hero-floating-product-art {
+    width: 64px !important;
+    height: 64px !important;
+    flex: 0 0 64px !important;
+  }
+  .public-site .hero-floating-product-copy b {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  .public-site .hero-floating-product-copy em {
+    font-size: 10px !important;
+  }
+  .public-site .countdown-card {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 14px !important;
+    border-radius: 17px !important;
+  }
+  .public-site .countdown-card h3 {
+    margin-top: 9px !important;
+    font-size: clamp(19px, 5vw, 24px) !important;
+    line-height: 1.25 !important;
+  }
+  .public-site .countdown-card > p {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 9px !important;
+  }
+  .public-site .count-boxes > div {
+    padding: 7px 3px !important;
+  }
+  .public-site .count-boxes small {
+    font-size: 8px !important;
+  }
+
+  /* Header: give the brand and controls explicit, non-overlapping space. */
+  .public-site .site-header .header-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .public-site .site-header .brand {
+    flex: 0 1 44% !important;
+    max-width: 44% !important;
+    gap: 5px !important;
+  }
+  .public-site .site-header .brand .sk-logo {
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  .public-site .site-header .brand > span {
+    font-size: clamp(8px, 2.3vw, 10px) !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .public-site .site-header .header-tools {
+    flex: 1 1 56% !important;
+    gap: 5px !important;
+  }
+  .public-site .site-header .head-search {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 150px;
+    padding: 0 8px !important;
+  }
+  .public-site .site-header .head-search input {
+    font-size: 10px !important;
+  }
+  .public-site .site-header .theme-toggle,
+  .public-site .site-header .mobile-menu {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* Category chips are a deliberate horizontal swipe row. */
+  .public-site .category-row {
+    gap: 8px !important;
+    padding: 5px 14px 12px !important;
+    scroll-padding-inline: 14px;
+    scrollbar-width: none;
+  }
+  .public-site .category-row::-webkit-scrollbar {
+    display: none;
+  }
+  .public-site .category-row button {
+    flex: 0 0 116px !important;
+    min-width: 116px !important;
+    min-height: 60px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .public-site .site-header .brand {
+    flex-basis: 41% !important;
+    max-width: 41% !important;
+  }
+  .public-site .site-header .brand .sk-logo {
+    width: 37px !important;
+    height: 37px !important;
+    flex-basis: 37px !important;
+  }
+  .public-site .site-header .header-tools {
+    gap: 4px !important;
+  }
+  .public-site .site-header .theme-toggle,
+  .public-site .site-header .mobile-menu {
+    flex-basis: 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .public-site .hero-grid {
+    gap: 10px !important;
+    padding-top: 15px !important;
+  }
+  .public-site .hero-floating-product {
+    min-height: 78px !important;
+  }
+  .public-site .hero-floating-product-art {
+    width: 56px !important;
+    height: 56px !important;
+    flex-basis: 56px !important;
+  }
+}

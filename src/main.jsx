@@ -1,9 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Analytics } from "@vercel/analytics/react";
+import "./styles.css";
 import App from "./App";
 import Admin from "./Admin";
-import "./styles.css";
+import "./responsive.css";
+import "./mobile-polish.css";
+import "./final-mobile.css";
 
 const isAdminPage = /^\/admin(?:\/)?$/.test(window.location.pathname);
 
