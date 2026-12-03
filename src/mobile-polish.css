@@ -1,0 +1,162 @@
+/* SK DIGITAL SERVICE — screenshot-driven mobile polish (loaded after App.css) */
+@media (max-width: 800px) {
+  /* The featured-product tile is inside the hero illustration. Collapse the
+     decorative desktop artwork so the product tile does not sit in a tall blank panel. */
+  .hero-grid .hero-illustration {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 8px auto 10px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .hero-grid .hero-illustration .illus-glow,
+  .hero-grid .hero-illustration .illus-laptop,
+  .hero-grid .hero-illustration .glass-badge,
+  .hero-grid .hero-illustration .illus-brandline,
+  .hero-grid .hero-illustration .illus-caption {
+    display: none !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 108px !important;
+    height: auto !important;
+    max-height: none !important;
+    gap: 12px !important;
+    padding: 12px 14px !important;
+    border-radius: 17px !important;
+    box-sizing: border-box !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-art {
+    flex: 0 0 68px !important;
+    width: 68px !important;
+    height: 78px !important;
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-art img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-copy small {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-copy b {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-copy em {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  .hero-grid .hero-illustration .hero-floating-product-spark {
+    top: 8px !important;
+    right: 10px !important;
+  }
+
+  /* Keep the fixed sponsored strip clear of page content and phone safe areas. */
+  .global-ad-content {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+  .global-ad-rail {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    top: auto !important;
+    width: auto !important;
+    height: 56px !important;
+    max-width: none !important;
+    padding: 8px 10px !important;
+    border-radius: 15px !important;
+    z-index: 90 !important;
+  }
+  .global-ad-rail-head {
+    min-height: 38px !important;
+    padding: 0 !important;
+  }
+  .global-ad-rail-head button {
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+  }
+  .global-ad-rail-window {
+    display: none !important;
+  }
+  .global-ad-rail.is-open {
+    height: min(58dvh, 440px) !important;
+  }
+  .global-ad-rail.is-open .global-ad-rail-window {
+    display: block !important;
+    min-height: 0 !important;
+    margin-top: 8px !important;
+  }
+}
+@media (max-width: 520px) {
+  .site-header .header-inner {
+    gap: 5px !important;
+  }
+  .site-header .brand {
+    max-width: 45% !important;
+    gap: 5px !important;
+  }
+  .site-header .brand .sk-logo {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+  }
+  .site-header .brand > span {
+    font-size: 9px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .header-tools {
+    gap: 4px !important;
+  }
+  .site-header .head-search {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 150px !important;
+    height: 35px !important;
+    padding: 0 8px !important;
+  }
+  .site-header .head-search input {
+    min-width: 0 !important;
+    font-size: 10px !important;
+  }
+  .site-header .theme-toggle,
+  .site-header .mobile-menu {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .brand {
+    max-width: 43% !important;
+  }
+  .site-header .brand .sk-logo {
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px !important;
+  }
+  .site-header .head-search {
+    max-width: 104px !important;
+  }
+}
