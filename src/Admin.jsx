@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./Admin.css";
 import "./PublicSiteSettings.css";
+import "./responsive.css";
 import {
   BarChart3, Bell, CheckCircle2, Edit3, ExternalLink, Eye, FileText, Package,
   FolderOpen, Image as ImageIcon, LayoutDashboard, Link as LinkIcon,
