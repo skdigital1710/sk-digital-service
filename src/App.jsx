@@ -9,6 +9,8 @@ import {
 import { supabase } from "./lib/supabase";
 import "./App.css";
 import "./AppDetailExact.css";
+import "./responsive.css";
+import "./mobile-polish.css";
 import SocialFollowGate, { useSocialFollowGate } from "./SocialFollowGate";
 
 const WA_FALLBACK =
