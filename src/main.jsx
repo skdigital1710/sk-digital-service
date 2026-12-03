@@ -4,6 +4,8 @@ import { Analytics } from "@vercel/analytics/react";
 import "./styles.css";
 import App from "./App";
 import Admin from "./Admin";
+import "./responsive.css";
+import "./mobile-polish.css";
 
 const isAdminPage = /^\/admin(?:\/)?$/.test(window.location.pathname);
 
