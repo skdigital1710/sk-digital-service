@@ -1160,3 +1160,181 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================================
+   MOBILE HOMEPAGE LAYOUT — targeted structural correction
+   The hero contains three real content blocks: copy, featured
+   product, and countdown. Keep decorative laptop artwork desktop-only.
+   ========================================================= */
+@media (max-width: 800px) {
+  .public-site .hero-section {
+    padding: 0;
+  }
+  .public-site .hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 18px 0 16px !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+  }
+  .public-site .hero-copy {
+    padding: 0 !important;
+  }
+  .public-site .hero-copy h1 {
+    max-width: 18ch;
+    margin: 10px 0 7px !important;
+    font-size: clamp(26px, 6.5vw, 34px) !important;
+    line-height: 1.08 !important;
+  }
+  .public-site .trust-row {
+    margin-top: 10px !important;
+    gap: 6px !important;
+  }
+  .public-site .hero-illustration {
+    display: contents !important;
+  }
+  .public-site .hero-illustration > :not(.hero-floating-product) {
+    display: none !important;
+  }
+  .public-site .hero-floating-product {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    width: 100% !important;
+    min-height: 88px !important;
+    padding: 10px 13px !important;
+    margin: 0 !important;
+    display: flex !important;
+    order: initial;
+    border-radius: 17px !important;
+    box-shadow: 0 8px 22px rgba(0, 25, 75, .18) !important;
+  }
+  .public-site .hero-floating-product-art {
+    width: 64px !important;
+    height: 64px !important;
+    flex: 0 0 64px !important;
+  }
+  .public-site .hero-floating-product-copy b {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  .public-site .hero-floating-product-copy em {
+    font-size: 10px !important;
+  }
+  .public-site .countdown-card {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 14px !important;
+    border-radius: 17px !important;
+  }
+  .public-site .countdown-card h3 {
+    margin-top: 9px !important;
+    font-size: clamp(19px, 5vw, 24px) !important;
+    line-height: 1.25 !important;
+  }
+  .public-site .countdown-card > p {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 9px !important;
+  }
+  .public-site .count-boxes > div {
+    padding: 7px 3px !important;
+  }
+  .public-site .count-boxes small {
+    font-size: 8px !important;
+  }
+
+  /* Header: give the brand and controls explicit, non-overlapping space. */
+  .public-site .site-header .header-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .public-site .site-header .brand {
+    flex: 0 1 44% !important;
+    max-width: 44% !important;
+    gap: 5px !important;
+  }
+  .public-site .site-header .brand .sk-logo {
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  .public-site .site-header .brand > span {
+    font-size: clamp(8px, 2.3vw, 10px) !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .public-site .site-header .header-tools {
+    flex: 1 1 56% !important;
+    gap: 5px !important;
+  }
+  .public-site .site-header .head-search {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 150px;
+    padding: 0 8px !important;
+  }
+  .public-site .site-header .head-search input {
+    font-size: 10px !important;
+  }
+  .public-site .site-header .theme-toggle,
+  .public-site .site-header .mobile-menu {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* Category chips are a deliberate horizontal swipe row. */
+  .public-site .category-row {
+    gap: 8px !important;
+    padding: 5px 14px 12px !important;
+    scroll-padding-inline: 14px;
+    scrollbar-width: none;
+  }
+  .public-site .category-row::-webkit-scrollbar {
+    display: none;
+  }
+  .public-site .category-row button {
+    flex: 0 0 116px !important;
+    min-width: 116px !important;
+    min-height: 60px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .public-site .site-header .brand {
+    flex-basis: 41% !important;
+    max-width: 41% !important;
+  }
+  .public-site .site-header .brand .sk-logo {
+    width: 37px !important;
+    height: 37px !important;
+    flex-basis: 37px !important;
+  }
+  .public-site .site-header .header-tools {
+    gap: 4px !important;
+  }
+  .public-site .site-header .theme-toggle,
+  .public-site .site-header .mobile-menu {
+    flex-basis: 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .public-site .hero-grid {
+    gap: 10px !important;
+    padding-top: 15px !important;
+  }
+  .public-site .hero-floating-product {
+    min-height: 78px !important;
+  }
+  .public-site .hero-floating-product-art {
+    width: 56px !important;
+    height: 56px !important;
+    flex-basis: 56px !important;
+  }
+}
