@@ -675,6 +675,10 @@
     margin-bottom: 11px;
   }
 
+  /* Reserve room for the fixed ad rail so it never covers the last content row. */
+  .global-ad-content {
+    padding-bottom: 72px;
+  }
   /* Site-wide advertisement rail stays out of the reading flow. */
   .global-ad-rail {
     left: 10px !important;
