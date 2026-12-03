@@ -6,6 +6,7 @@ import App from "./App";
 import Admin from "./Admin";
 import "./responsive.css";
 import "./mobile-polish.css";
+import "./final-mobile.css";
 
 const isAdminPage = /^\/admin(?:\/)?$/.test(window.location.pathname);
 
