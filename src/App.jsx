@@ -836,7 +836,22 @@ function JobDetail({
             <button className="back-btn" onClick={back}>
               <ChevronLeft size={17} /> Resource Hub
             </button>
-            <Logo />
+            <a
+              className="detail-home-brand"
+              href="/"
+              aria-label="SK Digital Service home"
+              onClick={e => {
+                e.preventDefault();
+                if (location.pathname !== "/") {
+                  history.pushState({}, "", "/");
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                } else {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+            >
+              <Logo />
+            </a>
           </div>
         </header>
       , document.body)}
