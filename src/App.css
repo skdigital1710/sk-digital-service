@@ -2170,3 +2170,163 @@ input,select,textarea{max-width:100%;min-width:0}
   .public-site .job-list-card .job-info-cube{min-height:51px!important;padding:7px!important}
   .public-site .job-list-card .job-info-cube b{font-size:10px!important}
 }
+
+
+/* MOBILE-ONLY JOB CARD REDESIGN + DESKTOP RESTORE */
+@media(min-width:801px){
+  .public-site .job-list-card{
+    grid-template-columns:125px minmax(0,1fr) 105px!important;
+    grid-template-rows:auto!important;
+    align-items:center!important;
+    gap:13px!important;
+    padding:13px 15px!important;
+    text-align:left!important;
+  }
+  .public-site .job-list-card .job-logo-wrap{
+    grid-column:1!important;grid-row:1!important;
+    width:auto!important;height:auto!important;
+    display:block!important;margin:0!important;
+  }
+  .public-site .job-list-card .job-logo-wrap .thumb-fallback,
+  .public-site .job-list-card .job-logo-wrap .thumb-image{
+    width:112px!important;height:72px!important;min-width:0!important;
+    border-radius:10px!important;object-fit:cover!important;
+  }
+  .public-site .job-list-card .job-main-copy{
+    grid-column:2!important;grid-row:1!important;
+    display:block!important;min-width:0!important;width:auto!important;
+  }
+  .public-site .job-list-card .job-title-row{
+    display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;
+    gap:8px!important;
+  }
+  .public-site .job-list-card .job-title-row h3{
+    font-size:12px!important;line-height:1.3!important;
+  }
+  .public-site .job-list-card .job-title-row>span{
+    flex:none!important;max-width:none!important;white-space:nowrap!important;
+    text-align:left!important;font-size:7px!important;
+  }
+  .public-site .job-list-card .desktop-job-meta{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:5px 8px!important;margin-top:9px!important;
+    color:#74859b!important;font-size:8px!important;line-height:1.35!important;
+  }
+  .public-site .job-list-card .desktop-job-meta b{color:#173d70!important}
+  .public-site .job-list-card .desktop-job-meta i{height:11px!important;border-left:1px solid #d6e1ed!important}
+  .public-site .job-list-card .job-info-cubes{display:none!important}
+  .public-site .job-list-card .job-card-action{
+    grid-column:3!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;
+    justify-content:center!important;align-items:flex-end!important;
+    gap:9px!important;width:auto!important;padding:0!important;
+    border:0!important;
+  }
+}
+@media(max-width:800px){
+  .public-site .job-list-card .desktop-job-meta{display:none!important}
+  .public-site .job-list-card{
+    grid-template-columns:50px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-items:start!important;gap:9px 10px!important;padding:11px!important;
+  }
+  .public-site .job-list-card .job-logo-wrap,
+  .public-site .job-list-card .job-logo-wrap .thumb-fallback,
+  .public-site .job-list-card .job-logo-wrap .thumb-image{
+    width:48px!important;height:48px!important;min-width:48px!important;
+  }
+  .public-site .job-list-card .job-main-copy{grid-column:2!important;grid-row:1!important;gap:8px!important}
+  .public-site .job-list-card .job-info-cubes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .public-site .job-list-card .job-info-cube{min-height:54px!important;padding:8px!important;border-radius:11px!important}
+  .public-site .job-list-card .job-info-cube small{font-size:8px!important}
+  .public-site .job-list-card .job-info-cube b{font-size:11px!important}
+  .public-site .job-list-card .job-card-action{grid-column:1/-1!important;grid-row:2!important}
+}
+@media(max-width:760px){
+  .home-header-spacer{height:76px!important;min-height:76px!important}
+  body>.home-fixed-header{
+    position:fixed!important;top:8px!important;left:10px!important;right:10px!important;
+    width:calc(100% - 20px)!important;height:60px!important;min-height:60px!important;
+    border:1px solid rgba(255,255,255,.9)!important;border-radius:18px!important;
+    background:rgba(255,255,255,.96)!important;
+    box-shadow:0 8px 24px rgba(12,58,112,.14),inset 0 1px 0 #fff!important;
+    overflow:visible!important;z-index:500!important;
+    -webkit-backdrop-filter:blur(22px) saturate(170%)!important;
+    backdrop-filter:blur(22px) saturate(170%)!important;
+  }
+  body>.home-fixed-header .header-inner{
+    width:100%!important;height:60px!important;min-height:60px!important;
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:space-between!important;gap:7px!important;padding:0 9px!important;
+  }
+  body>.home-fixed-header .brand{
+    flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 112px)!important;
+    display:flex!important;align-items:center!important;gap:7px!important;
+  }
+  body>.home-fixed-header .brand .sk-logo{width:40px!important;height:40px!important;flex:0 0 40px!important;object-fit:contain!important}
+  body>.home-fixed-header .brand>span{
+    display:block!important;min-width:0!important;overflow:hidden!important;
+    font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;
+    text-overflow:ellipsis!important;font-weight:900!important;
+  }
+  body>.home-fixed-header .brand small{display:none!important}
+  body>.home-fixed-header .header-tools{
+    display:flex!important;flex:0 0 auto!important;align-items:center!important;
+    justify-content:flex-end!important;gap:4px!important;margin:0!important;
+  }
+  body>.home-fixed-header .head-search{
+    width:34px!important;height:34px!important;flex:0 0 34px!important;
+    padding:0!important;border-radius:11px!important;overflow:hidden!important;
+  }
+  body>.home-fixed-header .head-search .mobile-search-toggle{
+    width:34px!important;height:34px!important;flex:0 0 34px!important;display:grid!important;
+  }
+  body>.home-fixed-header .head-search input{display:none!important}
+  body>.home-fixed-header .head-search.is-open{
+    position:absolute!important;right:8px!important;top:50%!important;
+    transform:translateY(-50%)!important;width:min(76vw,310px)!important;
+    height:42px!important;z-index:5!important;background:#fff!important;
+  }
+  body>.home-fixed-header .head-search.is-open input{display:block!important;flex:1!important}
+  body>.home-fixed-header .head-search.is-open .mobile-search-close{display:grid!important}
+  body>.home-fixed-header .theme-toggle,
+  body>.home-fixed-header .mobile-menu{
+    display:grid!important;width:34px!important;height:34px!important;flex:0 0 34px!important;
+    border-radius:11px!important;
+  }
+  body>.home-fixed-header .header-cta{display:none!important}
+  body>.home-fixed-header .nav{display:none!important}
+  body>.home-fixed-header .nav.open{
+    display:flex!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;
+    flex-direction:column!important;gap:4px!important;padding:10px!important;
+    border:1px solid rgba(255,255,255,.9)!important;border-radius:16px!important;
+    background:rgba(255,255,255,.98)!important;box-shadow:0 14px 30px rgba(10,50,100,.16)!important;
+  }
+  body>.home-fixed-header .nav.open a{display:flex!important;padding:10px 12px!important;font-size:12px!important}
+  .detail-reference-page .detail-header,
+  body>.job-detail-topbar{
+    position:fixed!important;top:8px!important;left:10px!important;right:10px!important;
+    width:calc(100% - 20px)!important;height:60px!important;min-height:60px!important;
+    border:1px solid rgba(255,255,255,.9)!important;border-radius:18px!important;
+    background:rgba(255,255,255,.97)!important;box-shadow:0 8px 24px rgba(12,58,112,.14)!important;
+    overflow:visible!important;z-index:500!important;
+  }
+  body>.job-detail-topbar .detail-head-inner{
+    width:100%!important;height:60px!important;min-height:60px!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:0 10px!important;
+  }
+  body>.job-detail-topbar .back-btn{height:38px!important;min-width:0!important;padding:0 10px!important;font-size:11px!important}
+  body>.job-detail-topbar .detail-home-brand{width:110px!important;max-width:34vw!important;flex:0 0 auto!important}
+  body>.job-detail-topbar .detail-home-brand .sk-logo{width:110px!important;height:42px!important;object-fit:contain!important}
+  .detail-reference-page .detail-main{padding-top:82px!important}
+}
+@media(max-width:390px){
+  body>.home-fixed-header .brand{max-width:calc(100% - 105px)!important}
+  body>.home-fixed-header .brand .sk-logo{width:36px!important;height:36px!important;flex-basis:36px!important}
+  body>.home-fixed-header .brand>span{font-size:9px!important}
+  body>.home-fixed-header .header-tools{gap:3px!important}
+  body>.home-fixed-header .theme-toggle,body>.home-fixed-header .mobile-menu,
+  body>.home-fixed-header .head-search{width:32px!important;height:32px!important;flex-basis:32px!important}
+  body>.home-fixed-header .head-search .mobile-search-toggle{width:32px!important;height:32px!important;flex-basis:32px!important}
+}
