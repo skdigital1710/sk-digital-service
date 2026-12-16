@@ -2068,3 +2068,105 @@ input,select,textarea{max-width:100%;min-width:0}
   transform:translateY(-1px)!important;
 }
 .public-site .job-list-card .apply-mini:active{transform:translateY(1px)!important;box-shadow:0 2px 5px rgba(7,87,201,.24)!important}
+
+
+/* JOB CARD V2 — top-left logo + four clear 3D information tiles */
+.public-site .job-list-card{
+  display:grid!important;
+  grid-template-columns:64px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:start!important;
+  gap:11px 12px!important;
+  padding:13px!important;
+  text-align:left!important;
+}
+.public-site .job-list-card .job-logo-wrap{
+  grid-column:1!important;grid-row:1!important;
+  width:58px!important;height:58px!important;
+  align-self:start!important;justify-self:start!important;
+  display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;
+  margin:0!important;
+}
+.public-site .job-list-card .job-logo-wrap .thumb-fallback,
+.public-site .job-list-card .job-logo-wrap .thumb-image{
+  width:58px!important;height:58px!important;min-width:58px!important;
+  border-radius:13px!important;object-fit:contain!important;background:#fff!important;
+}
+.public-site .job-list-card .job-main-copy{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  gap:10px!important;min-width:0!important;width:100%!important;
+}
+.public-site .job-list-card .job-title-row{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:8px!important;min-width:0!important;
+}
+.public-site .job-list-card .job-title-row h3{
+  min-width:0!important;flex:1 1 auto!important;
+  font-size:clamp(13px,1.3vw,16px)!important;line-height:1.3!important;
+  font-weight:850!important;overflow-wrap:anywhere!important;
+}
+.public-site .job-list-card .job-title-row>span{
+  flex:0 0 auto!important;max-width:42%!important;
+  white-space:normal!important;text-align:center!important;
+}
+.public-site .job-list-card .job-info-cubes{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;width:100%!important;min-width:0!important;
+}
+.public-site .job-list-card .job-info-cube{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:flex-start!important;gap:4px!important;min-width:0!important;
+  min-height:58px!important;padding:9px 10px!important;box-sizing:border-box!important;
+  border:1px solid rgba(32,112,194,.24)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#fff 0%,#f2f8ff 68%,#e7f2ff 100%)!important;
+  box-shadow:0 4px 9px rgba(10,69,132,.09),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 0 rgba(20,91,160,.045)!important;
+}
+.public-site .job-list-card .job-info-cube small{
+  color:#6684a5!important;font-size:9px!important;line-height:1.15!important;
+  font-weight:800!important;letter-spacing:.35px!important;text-transform:uppercase!important;
+}
+.public-site .job-list-card .job-info-cube b{
+  display:block!important;max-width:100%!important;color:#104f91!important;
+  font-size:12px!important;line-height:1.3!important;font-weight:900!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.public-site .job-list-card .job-info-cube-deadline{
+  border-color:rgba(242,140,40,.34)!important;
+  background:linear-gradient(145deg,#fff 0%,#fff8ef 100%)!important;
+}
+.public-site .job-list-card .job-info-cube-deadline small{color:#b56a17!important}
+.public-site .job-list-card .job-info-cube-deadline b{color:#9a5107!important}
+.public-site .job-list-card .job-card-action{
+  grid-column:1/-1!important;grid-row:2!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:9px!important;width:100%!important;min-width:0!important;
+  padding-top:9px!important;border-top:1px solid rgba(15,75,140,.10)!important;
+}
+@media(max-width:800px){
+  .public-site .job-list-card{
+    grid-template-columns:54px minmax(0,1fr)!important;
+    gap:9px 10px!important;padding:11px!important;
+  }
+  .public-site .job-list-card .job-logo-wrap,
+  .public-site .job-list-card .job-logo-wrap .thumb-fallback,
+  .public-site .job-list-card .job-logo-wrap .thumb-image{
+    width:50px!important;height:50px!important;min-width:50px!important;
+  }
+  .public-site .job-list-card .job-main-copy{gap:8px!important}
+  .public-site .job-list-card .job-info-cubes{gap:7px!important}
+  .public-site .job-list-card .job-info-cube{min-height:54px!important;padding:8px!important;border-radius:11px!important}
+  .public-site .job-list-card .job-info-cube small{font-size:8px!important}
+  .public-site .job-list-card .job-info-cube b{font-size:11px!important}
+  .public-site .job-list-card .job-card-action{grid-column:1/-1!important}
+}
+@media(max-width:390px){
+  .public-site .job-list-card{grid-template-columns:46px minmax(0,1fr)!important;gap:8px!important;padding:9px!important}
+  .public-site .job-list-card .job-logo-wrap,
+  .public-site .job-list-card .job-logo-wrap .thumb-fallback,
+  .public-site .job-list-card .job-logo-wrap .thumb-image{width:44px!important;height:44px!important;min-width:44px!important}
+  .public-site .job-list-card .job-title-row{flex-direction:column!important;gap:5px!important}
+  .public-site .job-list-card .job-title-row>span{max-width:100%!important;justify-self:start!important}
+  .public-site .job-list-card .job-info-cube{min-height:51px!important;padding:7px!important}
+  .public-site .job-list-card .job-info-cube b{font-size:10px!important}
+}
