@@ -2330,3 +2330,132 @@ input,select,textarea{max-width:100%;min-width:0}
   body>.home-fixed-header .head-search{width:32px!important;height:32px!important;flex-basis:32px!important}
   body>.home-fixed-header .head-search .mobile-search-toggle{width:32px!important;height:32px!important;flex-basis:32px!important}
 }
+
+
+/* DESKTOP HEADER RESTORE — desktop only; mobile header rules remain separate */
+@media(min-width:801px){
+  body>.home-fixed-header.site-header{
+    position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+    width:100%!important;height:78px!important;min-height:78px!important;
+    margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #e3ebf5!important;
+    border-radius:0!important;background:rgba(255,255,255,.97)!important;
+    box-shadow:0 7px 24px rgba(13,64,126,.08)!important;
+    overflow:visible!important;z-index:500!important;
+    -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+    backdrop-filter:blur(18px) saturate(150%)!important;
+  }
+  body>.home-fixed-header .header-inner{
+    width:min(100% - 48px,1380px)!important;height:78px!important;min-height:78px!important;
+    margin:0 auto!important;padding:0!important;display:flex!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  }
+  body>.home-fixed-header .brand{
+    display:flex!important;flex:0 0 245px!important;min-width:245px!important;max-width:245px!important;
+    align-items:center!important;gap:10px!important;text-decoration:none!important;
+  }
+  body>.home-fixed-header .brand .sk-logo{display:block!important;width:58px!important;height:58px!important;flex:0 0 58px!important;object-fit:contain!important}
+  body>.home-fixed-header .brand>span{
+    display:block!important;min-width:0!important;color:#08366f!important;
+    font-family:Poppins,sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.15!important;
+    white-space:normal!important;overflow:visible!important;
+  }
+  body>.home-fixed-header .brand small{display:block!important;margin-top:4px!important;color:#8090a7!important;font-size:9px!important;font-weight:650!important;white-space:nowrap!important}
+  body>.home-fixed-header .nav{
+    position:static!important;display:flex!important;visibility:visible!important;opacity:1!important;
+    pointer-events:auto!important;transform:none!important;flex:1 1 auto!important;width:auto!important;
+    min-width:0!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important;
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    flex-wrap:nowrap!important;gap:2px!important;padding:4px!important;margin:0!important;
+    border:1px solid rgba(20,92,170,.1)!important;border-radius:15px!important;
+    background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(235,244,255,.75))!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.95),0 5px 15px rgba(21,77,143,.05)!important;
+  }
+  body>.home-fixed-header .nav a{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 1 auto!important;min-height:38px!important;padding:9px 9px!important;
+    border-radius:10px!important;color:#173d70!important;font-size:11px!important;font-weight:800!important;
+    white-space:nowrap!important;text-decoration:none!important;
+  }
+  body>.home-fixed-header .nav a:hover,
+  body>.home-fixed-header .nav a.active{background:#edf5ff!important;color:#0757c9!important}
+  body>.home-fixed-header .header-tools{
+    display:flex!important;flex:0 0 auto!important;align-items:center!important;
+    justify-content:flex-end!important;gap:7px!important;margin:0!important;
+  }
+  body>.home-fixed-header .head-search{
+    position:static!important;display:flex!important;flex:0 1 235px!important;width:235px!important;
+    min-width:170px!important;height:40px!important;padding:0 12px!important;
+    align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+    border:1px solid #d7e4f4!important;border-radius:22px!important;background:#fff!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.9),0 5px 14px rgba(22,74,132,.05)!important;
+    overflow:hidden!important;transform:none!important;
+  }
+  body>.home-fixed-header .head-search input{
+    display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;
+    height:100%!important;padding:0!important;opacity:1!important;border:0!important;
+    background:transparent!important;color:#173d70!important;font-size:11px!important;
+  }
+  body>.home-fixed-header .head-search .mobile-search-toggle{display:none!important}
+  body>.home-fixed-header .head-search .mobile-search-close{display:none!important}
+  body>.home-fixed-header .theme-toggle,
+  body>.home-fixed-header .header-cta{
+    display:grid!important;flex:0 0 38px!important;width:38px!important;height:38px!important;
+    place-items:center!important;border-radius:50%!important;
+  }
+  body>.home-fixed-header .mobile-menu{display:none!important}
+  .home-header-spacer{display:none!important;height:0!important;min-height:0!important}
+}
+@media(min-width:801px) and (max-width:1120px){
+  body>.home-fixed-header .header-inner{width:calc(100% - 28px)!important;gap:8px!important}
+  body>.home-fixed-header .brand{flex-basis:205px!important;min-width:205px!important;max-width:205px!important;gap:7px!important}
+  body>.home-fixed-header .brand .sk-logo{width:48px!important;height:48px!important;flex-basis:48px!important}
+  body>.home-fixed-header .brand>span{font-size:12px!important}
+  body>.home-fixed-header .brand small{font-size:8px!important}
+  body>.home-fixed-header .nav a{font-size:9px!important;padding:8px 6px!important}
+  body>.home-fixed-header .head-search{flex-basis:180px!important;width:180px!important;min-width:150px!important}
+  body>.home-fixed-header .header-cta{display:none!important}
+}
+
+/* FOUR DISTINCT 3D INFO CUBES INSIDE EVERY JOB CARD */
+@media(min-width:801px){
+  .public-site .job-list-card{
+    grid-template-columns:112px minmax(0,1fr) 104px!important;
+    gap:12px!important;padding:14px!important;
+  }
+  .public-site .job-list-card .job-logo-wrap{grid-column:1!important;grid-row:1!important}
+  .public-site .job-list-card .job-main-copy{grid-column:2!important;grid-row:1!important;min-width:0!important}
+  .public-site .job-list-card .job-title-row{display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important}
+  .public-site .job-list-card .desktop-job-meta{display:none!important}
+  .public-site .job-list-card .job-info-cubes{
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:8px!important;margin-top:11px!important;width:100%!important;
+  }
+  .public-site .job-list-card .job-info-cube{
+    display:flex!important;min-width:0!important;min-height:66px!important;
+    flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+    gap:6px!important;padding:9px 10px!important;border:1px solid rgba(30,105,190,.2)!important;
+    border-radius:12px!important;
+    background:linear-gradient(145deg,#fff 0%,#edf5ff 58%,#e4efff 100%)!important;
+    box-shadow:0 5px 0 rgba(14,73,145,.12),0 8px 16px rgba(15,72,140,.09),inset 0 1px 0 #fff!important;
+    transform:translateY(0)!important;
+  }
+  .public-site .job-list-card .job-info-cube small{
+    display:block!important;color:#66809e!important;font-size:8px!important;
+    font-weight:850!important;line-height:1.15!important;text-transform:uppercase!important;letter-spacing:.45px!important;
+  }
+  .public-site .job-list-card .job-info-cube b{
+    display:block!important;color:#123c70!important;font-size:11px!important;
+    font-weight:900!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+  }
+  .public-site .job-list-card .job-info-cube-deadline{
+    border-color:rgba(242,140,40,.32)!important;
+    background:linear-gradient(145deg,#fffaf4,#fff0df)!important;
+    box-shadow:0 5px 0 rgba(206,111,20,.12),0 8px 16px rgba(170,93,22,.08),inset 0 1px 0 #fff!important;
+  }
+  .public-site .job-list-card .job-info-cube-deadline b{color:#b85b0a!important}
+  .public-site .job-list-card .job-card-action{grid-column:3!important;grid-row:1!important}
+}
+@media(max-width:800px){
+  .public-site .job-list-card .job-info-cubes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .public-site .job-list-card .desktop-job-meta{display:none!important}
+}
