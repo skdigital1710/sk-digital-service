@@ -520,6 +520,8 @@ function Header({
         </a>
 
         <nav
+          id="sk-primary-navigation"
+          aria-label="Main navigation"
           className={
             openMenu
               ? "nav open"
@@ -590,9 +592,13 @@ function Header({
 
           <button
             className="mobile-menu"
+            type="button"
             onClick={onMenu}
+            aria-label={openMenu ? "Close navigation" : "Open navigation"}
+            aria-expanded={openMenu}
+            aria-controls="sk-primary-navigation"
           >
-            <Menu size={21} />
+            {openMenu ? <X size={21} /> : <Menu size={21} />}
           </button>
 
         </div>
