@@ -1815,3 +1815,40 @@ input,select,textarea{max-width:100%;min-width:0}
   .products-page-brandbar .brand{flex:1!important}
   .products-page-brandbar .products-back-link{white-space:nowrap!important;font-size:10px!important}
 }
+
+
+/* Homepage header is portal-mounted so it stays fixed during every scroll */
+.home-header-spacer{display:none}
+@media(max-width:760px){
+  .home-header-spacer{
+    display:block!important;
+    height:66px!important;
+    min-height:66px!important;
+    width:100%!important;
+  }
+  body>.home-fixed-header{
+    position:fixed!important;
+    inset:0 0 auto 0!important;
+    width:100%!important;
+    height:66px!important;
+    min-height:66px!important;
+    z-index:280!important;
+    background:rgba(255,255,255,.96)!important;
+    border-bottom:1px solid rgba(207,224,247,.9)!important;
+    box-shadow:0 7px 24px rgba(15,65,120,.11)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+    backdrop-filter:blur(24px) saturate(175%)!important;
+  }
+  body>.home-fixed-header .header-inner{
+    height:66px!important;min-height:66px!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    padding-left:14px!important;padding-right:14px!important;
+  }
+}
+@media(max-width:380px){
+  .home-header-spacer{height:62px!important;min-height:62px!important}
+  body>.home-fixed-header,body>.home-fixed-header .header-inner{
+    height:62px!important;min-height:62px!important
+  }
+}
