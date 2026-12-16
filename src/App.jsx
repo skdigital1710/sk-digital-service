@@ -784,6 +784,7 @@ function JobDetail({
   const web = safeUrl(
     r.official_website_url
   );
+  const instagramPost = safeUrl(r.instagram_post_url);
 
   const related = resources
     .filter(
@@ -1576,6 +1577,15 @@ function JobDetail({
         </div>
 
       </footer>
+
+      {typeof document !== "undefined" && createPortal(
+        <nav className="job-action-dock" aria-label="Job quick actions">
+          {apply && d.tone !== "closed" && <a className="job-dock-apply" href={apply} target="_blank" rel="noreferrer"><WalletCards size={18}/><span>Apply Now</span></a>}
+          {note && <a href={note} target="_blank" rel="noreferrer"><FileText size={18}/><span>Official PDF</span></a>}
+          {instagramPost && <a href={instagramPost} target="_blank" rel="noreferrer"><Instagram size={18}/><span>Instagram</span></a>}
+          {d.tone === "closed" && <span className="job-dock-closed"><Clock3 size={17}/> Closed</span>}
+        </nav>
+      , document.body)}
 
     </div>
   );
