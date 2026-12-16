@@ -360,3 +360,32 @@
     pointer-events:none!important;
   }
 }
+
+
+/* Resource detail: keep the hero artwork/cube comfortably inside the viewport. */
+.detail-reference-page .ref-hero,
+.detail-reference-page .ref-hero-art{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.detail-reference-page .ref-hero-art{
+  width:min(100%,440px)!important;
+  justify-self:end;
+  height:clamp(210px,27vw,330px)!important;
+  overflow:hidden!important;
+  border-radius:22px!important;
+}
+.detail-reference-page .ref-hero-art img,
+.detail-reference-page .ref-hero-art .ref-art-placeholder{
+  max-width:100%!important;
+  min-width:0!important;
+  object-fit:contain!important;
+}
+@media(max-width:760px){
+  .detail-reference-page .ref-hero-art{
+    width:min(100%,360px)!important;
+    height:clamp(155px,43vw,205px)!important;
+    justify-self:center!important;
+    margin-inline:auto!important;
+  }
+}
