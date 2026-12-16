@@ -485,6 +485,8 @@ function Header({
   dark,
   onToggleTheme
 }) {
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+
   return (
     <header className="site-header">
 
@@ -558,16 +560,34 @@ function Header({
 
         <div className="header-tools">
 
-          <div className="head-search">
-            <Search size={18} />
-
+          <div className={`head-search${mobileSearchOpen ? " is-open" : ""}`}>
+            <button
+              type="button"
+              className="mobile-search-toggle"
+              onClick={() => setMobileSearchOpen(open => !open)}
+              aria-label={mobileSearchOpen ? "Close search" : "Open search"}
+              aria-expanded={mobileSearchOpen}
+            >
+              {mobileSearchOpen ? <X size={18} /> : <Search size={18} />}
+            </button>
             <input
+              autoFocus={mobileSearchOpen}
               value={search}
-              onChange={e =>
-                setSearch(e.target.value)
-              }
+              onChange={e => setSearch(e.target.value)}
+              onKeyDown={e => { if (e.key === "Escape") setMobileSearchOpen(false); }}
               placeholder="Search jobs, schemes, services..."
+              aria-label="Search jobs, schemes and services"
             />
+            {mobileSearchOpen && (
+              <button
+                type="button"
+                className="mobile-search-close"
+                onClick={() => setMobileSearchOpen(false)}
+                aria-label="Close search"
+              >
+                <X size={16} />
+              </button>
+            )}
           </div>
 
           <button
