@@ -463,8 +463,9 @@ function ProductsSection({products=[]}) {
 }
 function AllProductsPage({onBack,products=[]}) {
  const visible=products.filter(p=>p.status==="active"&&p.show_on_products!==false);
- return <div className="public-site all-products-page"><div className="all-products-inner">
-   <a className="products-back-link" href="/" onClick={onBack}>← Back to Home</a>
+ return <div className="public-site all-products-page">
+   <header className="site-header products-page-brandbar"><div className="shell header-inner"><a className="brand" href="/"><Logo/><span>SK DIGITAL SERVICE<small>Government & Online Services</small></span></a><a className="products-back-link" href="/" onClick={onBack}>← Back to Home</a></div></header>
+   <div className="all-products-inner">
    <div className="all-products-heading"><span>✦ SK DIGITAL STORE</span><h1>All Digital Products</h1><p>Explore our complete collection of digital books and learning resources.</p></div>
    <div className="products-grid">{visible.map((p,index)=><article className="store-product-card" key={p.id}>
      <div className="store-product-art">{p.thumbnail_path?<img src={p.thumbnail_path} alt={p.title+" cover"} loading="lazy"/>:<div className="store-product-placeholder"><WalletCards size={42}/><span>SK DIGITAL PRODUCT</span></div>}{index===0&&<span className="store-product-ribbon">POPULAR</span>}</div>
@@ -2170,7 +2171,7 @@ export default function App() {
 
               </div>
 
-              <div>
+              <div className="hero-deadline-wrap">
 
                 {nearest ? (
                   <CountdownCard
@@ -2526,12 +2527,6 @@ export default function App() {
           )}
 
           {/* =================================================
-              FEATURED PRODUCTS
-          ================================================= */}
-
-          <ProductsSection products={products} />
-
-          {/* =================================================
               WHY SK DIGITAL SERVICE
           ================================================= */}
 
@@ -2587,6 +2582,8 @@ export default function App() {
 
             </section>
           )}
+
+          <ProductsSection products={products} />
 
         </main>
 
