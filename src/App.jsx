@@ -707,7 +707,7 @@ function JobCard({ r, onOpen }) {
         </span>
 
         <span className="apply-mini">
-          Apply Now
+          {d.tone === "closed" ? "View Details" : "Apply Now"}
           <ArrowRight size={15} />
         </span>
 
@@ -838,8 +838,8 @@ function JobDetail({
 
           <div className="ref-hero-copy">
 
-            <span className="ref-badge">
-              GOVERNMENT JOB
+            <span className={`ref-badge ${d.tone === "closed" ? "is-closed" : ""}`}>
+              {d.tone === "closed" ? "APPLICATION CLOSED" : "GOVERNMENT JOB"}
             </span>
 
             <h1>
