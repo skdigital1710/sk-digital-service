@@ -73,7 +73,7 @@
     position:fixed!important;
     z-index:130!important;
     left:50%!important;right:auto!important;
-    bottom:calc(env(safe-area-inset-bottom,0px) + 88px)!important;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
     transform:translate3d(-50%,0,0)!important;
     width:min(440px,calc(100vw - 28px))!important;
     min-height:62px!important;
@@ -112,4 +112,18 @@
 @media(max-width:380px){
   body>.job-action-dock{width:calc(100vw - 20px)!important;gap:3px!important;padding:6px!important;border-radius:20px!important}
   body>.job-action-dock>a,body>.job-action-dock>.job-dock-closed{font-size:8px!important}
+}
+
+
+/* Keep SK logo/header pinned while scrolling every job detail */
+@media(max-width:800px){
+  .detail-reference-page{overflow:visible!important}
+  .detail-reference-page .detail-header{
+    position:sticky!important;top:0!important;z-index:240!important;
+    background:rgba(255,255,255,.96)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+    backdrop-filter:blur(22px) saturate(165%)!important;
+  }
+  body>.job-action-dock{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+  body:has(>.job-action-dock){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)!important}
 }
