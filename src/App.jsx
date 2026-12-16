@@ -685,6 +685,16 @@ function JobCard({ r, onOpen }) {
           <span>{r.job_category || r.category || "Government Job"}</span>
         </div>
 
+        <div className="job-meta desktop-job-meta">
+          <span><b>Vacancies:</b> {r.total_vacancies || "See notice"}</span>
+          <i />
+          <span><b>Qualification:</b> {r.qualification || "See notification"}</span>
+          <i />
+          <span><b>Start:</b> {dateText(r.application_start_date)}</span>
+          <i />
+          <span><b>Last Date:</b> {dateText(r.last_date)}</span>
+        </div>
+
         <div className="job-info-cubes">
           <div className="job-info-cube">
             <small>Vacancies</small>
