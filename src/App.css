@@ -1481,3 +1481,83 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   FUTURISTIC SK NAVIGATION — original brand palette retained
+   ========================================================= */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.9);
+  border-bottom:1px solid rgba(15,75,145,.12);
+  box-shadow:0 10px 30px rgba(13,64,126,.08);
+  backdrop-filter:blur(20px) saturate(150%);
+}
+.header-inner{position:relative}
+.brand{position:relative;z-index:2;text-decoration:none}
+.nav{gap:4px;padding:5px;border:1px solid rgba(20,92,170,.1);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(235,244,255,.72));box-shadow:inset 0 1px rgba(255,255,255,.95),0 7px 20px rgba(21,77,143,.06)}
+.nav a{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:10px 12px;border-radius:13px;
+  color:#214b7d;font-weight:750;letter-spacing:.005em;
+  transition:color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.nav a:before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(120deg,rgba(15,94,205,.12),rgba(255,139,45,.1));
+  opacity:0;transform:scale(.88);transition:opacity .22s ease,transform .22s ease;
+}
+.nav a:after{
+  content:"";position:absolute;left:15px;right:15px;bottom:5px;height:2px;border-radius:4px;
+  background:linear-gradient(90deg,#0757c9,#ff8a32);
+  transform:scaleX(0);transform-origin:left;transition:transform .22s ease;
+}
+.nav a:hover{color:#0757c9;transform:translateY(-1px)}
+.nav a:hover:before{opacity:1;transform:scale(1)}
+.nav a.active{color:#0757c9;background:linear-gradient(135deg,rgba(8,91,197,.12),rgba(255,255,255,.88));box-shadow:inset 0 1px rgba(255,255,255,.9),0 5px 15px rgba(7,87,201,.1)}
+.nav a.active:after,.nav a:hover:after{transform:scaleX(1)}
+.header-tools{gap:8px}
+.head-search{border-color:rgba(16,83,155,.16);box-shadow:inset 0 1px rgba(255,255,255,.9),0 5px 14px rgba(22,74,132,.05)}
+.theme-toggle,.mobile-menu{border-color:rgba(16,83,155,.16);box-shadow:0 5px 14px rgba(22,74,132,.07)}
+.theme-toggle:hover,.mobile-menu:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(7,87,201,.15);border-color:rgba(7,87,201,.35)}
+.header-cta{box-shadow:0 7px 18px rgba(7,87,201,.2)}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(7,87,201,.27)}
+.mobile-menu{cursor:pointer}
+
+/* Mobile navigation becomes a compact, animated dropdown panel */
+@media(max-width:800px){
+ .site-header{z-index:100}
+ .header-inner{position:relative}
+ .nav{
+   display:flex!important;position:absolute;top:calc(100% + 9px);left:0;right:0;
+   z-index:30;flex-direction:column;align-items:stretch;gap:5px;
+   width:100%;padding:10px;border:1px solid rgba(7,87,201,.18);
+   border-radius:18px;background:rgba(255,255,255,.97);
+   box-shadow:0 18px 48px rgba(8,48,96,.18),inset 0 1px rgba(255,255,255,.95);
+   backdrop-filter:blur(22px) saturate(160%);
+   opacity:0;visibility:hidden;pointer-events:none;
+   transform:translateY(-8px) scale(.985);transform-origin:top center;
+   transition:opacity .2s ease,transform .2s ease,visibility .2s ease;
+   overflow:visible;max-height:min(72vh,520px);overflow-y:auto;
+ }
+ .nav.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+ .nav a{display:flex;align-items:center;justify-content:flex-start;min-height:44px;padding:11px 14px;border-radius:12px;font-size:13px}
+ .nav a:after{left:14px;right:auto;width:34px;bottom:5px}
+ .nav a.active{background:linear-gradient(100deg,rgba(7,87,201,.1),rgba(255,138,50,.08))}
+ .mobile-menu{display:grid!important;place-items:center}
+ .header-tools{flex:0 0 auto}
+}
+@media(max-width:560px){
+ .site-header,.header-inner{min-height:62px}
+ .header-inner{gap:7px}
+ .brand{flex:1;min-width:0}
+ .header-tools{gap:5px}
+ .head-search{width:38px;height:38px;justify-content:center;padding:0}
+ .head-search input{width:0;min-width:0;opacity:0;padding:0}
+ .mobile-menu,.theme-toggle{width:38px;height:38px}
+ .nav{top:calc(100% + 7px);padding:9px}
+ .nav a{font-size:12px;min-height:43px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav,.nav a,.nav a:before,.nav a:after{transition:none!important}
+}
