@@ -2049,3 +2049,22 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){
   .public-site .job-list-card,.public-site .related-grid button{transition:none!important}
 }
+
+
+/* APPLY NOW — solid SK royal-blue CTA across job cards */
+.public-site .job-list-card .apply-mini{
+  color:#fff!important;
+  border:1px solid #0649ad!important;
+  border-radius:10px!important;
+  background:linear-gradient(180deg,#1680f4 0%,#0757c9 58%,#0646a8 100%)!important;
+  box-shadow:0 5px 11px rgba(7,87,201,.27),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -2px 0 rgba(0,35,100,.18)!important;
+  text-shadow:0 1px 1px rgba(0,35,90,.22)!important;
+}
+.public-site .job-list-card .apply-mini svg{color:#fff!important;stroke:currentColor!important}
+.public-site .job-list-card .apply-mini:hover{
+  color:#fff!important;
+  background:linear-gradient(180deg,#278bff 0%,#0964d9 58%,#0649ad 100%)!important;
+  box-shadow:0 8px 16px rgba(7,87,201,.34),inset 0 1px 0 rgba(255,255,255,.38)!important;
+  transform:translateY(-1px)!important;
+}
+.public-site .job-list-card .apply-mini:active{transform:translateY(1px)!important;box-shadow:0 2px 5px rgba(7,87,201,.24)!important}
