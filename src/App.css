@@ -1720,9 +1720,9 @@ input,select,textarea{max-width:100%;min-width:0}
   }
   .mobile-bottom-nav .mobile-bottom-indicator{
     position:absolute!important;
-    z-index:-1!important;
-    top:6px!important;bottom:6px!important;left:6px!important;
-    width:calc((100% - 12px)/5)!important;
+    z-index:0!important;
+    top:7px!important;bottom:7px!important;left:7px!important;
+    width:calc((100% - 14px)/5)!important;
     border-radius:19px!important;
     background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(207,229,255,.9))!important;
     border:1px solid rgba(255,255,255,.98)!important;
@@ -1733,6 +1733,7 @@ input,select,textarea{max-width:100%;min-width:0}
   }
   .mobile-bottom-nav>a,.mobile-bottom-nav>button{
     position:relative!important;
+    z-index:1!important;
     display:flex!important;
     min-width:0!important;
     height:52px!important;
@@ -1768,4 +1769,22 @@ input,select,textarea{max-width:100%;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){
   .mobile-bottom-nav .mobile-bottom-indicator,.mobile-bottom-nav>a,.mobile-bottom-nav>button,.mobile-bottom-nav svg{transition:none!important}
+}
+
+
+/* Portal-mounted dock is fixed to the actual viewport, independent of header effects */
+@media(max-width:760px){
+  body>.mobile-bottom-nav{
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 13px)!important;
+    top:auto!important;
+    transform:translate3d(-50%,0,0)!important;
+    width:min(440px,calc(100vw - 28px))!important;
+    display:grid!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
 }
