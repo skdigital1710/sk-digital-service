@@ -1282,17 +1282,11 @@ function JobDetail({
                   next step toward your career.
                 </p>
 
-                {apply && (
-                  <a
-                    className="ref-apply-btn"
-                    href={apply}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Apply Now
-                    <ArrowRight />
-                  </a>
-                )}
+                {apply && d.tone !== "closed" ? (
+                  <a className="ref-apply-btn" href={apply} target="_blank" rel="noreferrer">Apply Now <ArrowRight /></a>
+                ) : d.tone === "closed" ? (
+                  <span className="ref-closed-notice"><Clock3 size={16}/> Application Closed</span>
+                ) : null}
 
                 {note && (
                   <a
@@ -1591,6 +1585,8 @@ export default function App() {
     useState("latest");
 
   const [showAllJobs, setShowAllJobs] = useState(false);
+  const [jobStatusFilter, setJobStatusFilter] = useState("all");
+  const [jobSort, setJobSort] = useState("newest");
 
   const [mobileNav, setMobileNav] =
     useState(false);
@@ -1761,32 +1757,44 @@ export default function App() {
     }
 
     if (q) {
-      arr = arr.filter(
-        r =>
-          [
-            r.title,
-            r.organization,
-            r.post_name,
-            r.qualification,
-            r.job_category,
-            r.category,
-            ...(r.tags || [])
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase()
-            .includes(q)
-      );
+      arr = arr.filter(r => {
+        const searchable = [
+          r.title, r.organization, r.post_name, r.qualification,
+          r.eligibility, r.job_category, r.category, r.job_location,
+          r.short_description, r.description, r.full_description,
+          r.age_limit, r.application_fee, r.total_vacancies,
+          r.last_date, ...(Array.isArray(r.tags) ? r.tags : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return searchable.includes(q);
+      });
     }
 
-    return arr.sort(
-      publishedSort
-    );
+    if (jobStatusFilter === "closed") {
+      arr = arr.filter(r => deadline(r.last_date).tone === "closed");
+    } else if (jobStatusFilter === "open") {
+      arr = arr.filter(r => ["open", "soon", "urgent"].includes(deadline(r.last_date).tone));
+    } else if (jobStatusFilter === "closing") {
+      arr = arr.filter(r => ["soon", "urgent"].includes(deadline(r.last_date).tone));
+    }
+
+    return arr.sort((a, b) => {
+      if (jobSort === "deadline") {
+        const da = a.last_date ? new Date(`${a.last_date}T23:59:59`).getTime() : Number.MAX_SAFE_INTEGER;
+        const db = b.last_date ? new Date(`${b.last_date}T23:59:59`).getTime() : Number.MAX_SAFE_INTEGER;
+        return da - db;
+      }
+      if (jobSort === "vacancies") {
+        return (Number(b.total_vacancies) || 0) - (Number(a.total_vacancies) || 0);
+      }
+      return publishedSort(a, b);
+    });
 
   }, [
     gov,
     selectedCat,
-    search
+    search,
+    jobStatusFilter,
+    jobSort
   ]);
 
   const wa =
@@ -2251,6 +2259,25 @@ export default function App() {
                   <ArrowRight size={16} />
                 </button>
 
+              </div>
+
+              <div className="jobs-toolbox" role="search" aria-label="Find and filter government jobs">
+                <label className="jobs-search-field">
+                  <Search size={19} aria-hidden="true" />
+                  <input type="search" value={search} onChange={e => { setSearch(e.target.value); setShowAllJobs(true); }} placeholder="Search by job title, department, qualification, location…" aria-label="Search published jobs" />
+                  {search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={17}/></button>}
+                </label>
+                <label className="jobs-filter-field"><span>Status</span>
+                  <select value={jobStatusFilter} onChange={e => setJobStatusFilter(e.target.value)} aria-label="Filter jobs by application status">
+                    <option value="all">All jobs</option><option value="open">Applications open</option><option value="closing">Closing soon</option><option value="closed">Application closed</option>
+                  </select>
+                </label>
+                <label className="jobs-filter-field"><span>Sort by</span>
+                  <select value={jobSort} onChange={e => setJobSort(e.target.value)} aria-label="Sort jobs">
+                    <option value="newest">Recently published</option><option value="deadline">Last date (nearest)</option><option value="vacancies">Vacancies (highest)</option>
+                  </select>
+                </label>
+                <div className="jobs-result-count"><b>{filtered.length}</b><span>{filtered.length === 1 ? "job found" : "jobs found"}</span></div>
               </div>
 
               {loading ? (
