@@ -1682,6 +1682,15 @@ export default function App() {
 
   }, []);
 
+  // Make the Jobs hub the first visible section whenever the homepage opens.
+  useEffect(() => {
+    if (route !== "/" || loading) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById("latest")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 140);
+    return () => window.clearTimeout(timer);
+  }, [route, loading]);
+
   useEffect(() => {
 
     (async () => {
