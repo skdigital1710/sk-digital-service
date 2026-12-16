@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowRight, Bell, BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronLeft,
   ChevronRight, Clock3, Copy, ExternalLink, FileText, Flame, Globe2, GraduationCap,
-  Grid3x3, IndianRupee, Instagram, Landmark, Link2, MapPin, Menu, MessageCircle,
+  Grid3x3, Home, IndianRupee, Instagram, Landmark, Link2, MapPin, Menu, MessageCircle,
   Moon, Search, Send, Share2, ShieldCheck, Sparkles, Star, Sun, TrainFront, Users,
   WalletCards, X, Youtube, Zap
 } from "lucide-react";
@@ -462,8 +463,9 @@ function ProductsSection({products=[]}) {
 }
 function AllProductsPage({onBack,products=[]}) {
  const visible=products.filter(p=>p.status==="active"&&p.show_on_products!==false);
- return <div className="public-site all-products-page"><div className="all-products-inner">
-   <a className="products-back-link" href="/" onClick={onBack}>← Back to Home</a>
+ return <div className="public-site all-products-page">
+   <header className="site-header products-page-brandbar"><div className="shell header-inner"><a className="brand" href="/"><Logo/><span>SK DIGITAL SERVICE<small>Government & Online Services</small></span></a><a className="products-back-link" href="/" onClick={onBack}>← Back to Home</a></div></header>
+   <div className="all-products-inner">
    <div className="all-products-heading"><span>✦ SK DIGITAL STORE</span><h1>All Digital Products</h1><p>Explore our complete collection of digital books and learning resources.</p></div>
    <div className="products-grid">{visible.map((p,index)=><article className="store-product-card" key={p.id}>
      <div className="store-product-art">{p.thumbnail_path?<img src={p.thumbnail_path} alt={p.title+" cover"} loading="lazy"/>:<div className="store-product-placeholder"><WalletCards size={42}/><span>SK DIGITAL PRODUCT</span></div>}{index===0&&<span className="store-product-ribbon">POPULAR</span>}</div>
@@ -485,8 +487,14 @@ function Header({
   dark,
   onToggleTheme
 }) {
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [activeBottomNav, setActiveBottomNav] = useState(0);
+
   return (
-    <header className="site-header">
+    <>
+    <div className="home-header-spacer" aria-hidden="true" />
+    {typeof document !== "undefined" && createPortal(
+    <header className="site-header home-fixed-header">
 
       <div className="shell header-inner">
 
@@ -520,6 +528,8 @@ function Header({
         </a>
 
         <nav
+          id="sk-primary-navigation"
+          aria-label="Main navigation"
           className={
             openMenu
               ? "nav open"
@@ -554,18 +564,38 @@ function Header({
           </a>
         </nav>
 
+
+
         <div className="header-tools">
 
-          <div className="head-search">
-            <Search size={18} />
-
+          <div className={`head-search${mobileSearchOpen ? " is-open" : ""}`}>
+            <button
+              type="button"
+              className="mobile-search-toggle"
+              onClick={() => setMobileSearchOpen(open => !open)}
+              aria-label={mobileSearchOpen ? "Close search" : "Open search"}
+              aria-expanded={mobileSearchOpen}
+            >
+              {mobileSearchOpen ? <X size={18} /> : <Search size={18} />}
+            </button>
             <input
+              autoFocus={mobileSearchOpen}
               value={search}
-              onChange={e =>
-                setSearch(e.target.value)
-              }
+              onChange={e => setSearch(e.target.value)}
+              onKeyDown={e => { if (e.key === "Escape") setMobileSearchOpen(false); }}
               placeholder="Search jobs, schemes, services..."
+              aria-label="Search jobs, schemes and services"
             />
+            {mobileSearchOpen && (
+              <button
+                type="button"
+                className="mobile-search-close"
+                onClick={() => setMobileSearchOpen(false)}
+                aria-label="Close search"
+              >
+                <X size={16} />
+              </button>
+            )}
           </div>
 
           <button
@@ -590,15 +620,45 @@ function Header({
 
           <button
             className="mobile-menu"
+            type="button"
             onClick={onMenu}
+            aria-label={openMenu ? "Close navigation" : "Open navigation"}
+            aria-expanded={openMenu}
+            aria-controls="sk-primary-navigation"
           >
-            <Menu size={21} />
+            {openMenu ? <X size={21} /> : <Menu size={21} />}
           </button>
 
         </div>
 
       </div>
     </header>
+    , document.body)}
+    {typeof document !== "undefined" && createPortal(
+    <nav
+      className="mobile-bottom-nav"
+      aria-label="Quick navigation"
+      style={{ "--active-index": activeBottomNav }}
+    >
+      <span className="mobile-bottom-indicator" aria-hidden="true" />
+      <a href="/" className={activeBottomNav===0?"is-active":""} aria-current={activeBottomNav===0?"page":undefined} onClick={() => setActiveBottomNav(0)}>
+        <Home size={19}/><span>Home</span>
+      </a>
+      <a href="#latest" className={activeBottomNav===1?"is-active":""} aria-current={activeBottomNav===1?"location":undefined} onClick={() => setActiveBottomNav(1)}>
+        <BriefcaseBusiness size={19}/><span>Jobs</span>
+      </a>
+      <a href="#categories" className={activeBottomNav===2?"is-active":""} aria-current={activeBottomNav===2?"location":undefined} onClick={() => setActiveBottomNav(2)}>
+        <Grid3x3 size={19}/><span>Explore</span>
+      </a>
+      <a href="/products" className={activeBottomNav===3?"is-active":""} aria-current={activeBottomNav===3?"page":undefined} onClick={() => setActiveBottomNav(3)}>
+        <WalletCards size={19}/><span>Store</span>
+      </a>
+      <button type="button" className={activeBottomNav===4?"is-active":""} onClick={() => {setActiveBottomNav(4);onMenu();}}>
+        <Menu size={19}/><span>More</span>
+      </button>
+    </nav>
+    , document.body)}
+    </>
   );
 }
 
@@ -608,105 +668,63 @@ function Header({
 
 function JobCard({ r, onOpen }) {
   const d = deadline(r.last_date);
-  const { requestAccess } =
-    useSocialFollowGate();
+  const { requestAccess } = useSocialFollowGate();
 
   return (
     <button
       className="job-list-card"
-      onClick={() =>
-        requestAccess(() =>
-          onOpen(r)
-        )
-      }
+      onClick={() => requestAccess(() => onOpen(r))}
     >
-
       <div className="job-logo-wrap">
         <Thumb r={r} />
       </div>
 
       <div className="job-main-copy">
-
         <div className="job-title-row">
-
-          <h3>
-            {r.title ||
-              "Government Job Recruitment"}
-          </h3>
-
-          <span>
-            {r.job_category ||
-              r.category ||
-              "Government Job"}
-          </span>
-
+          <h3>{r.title || "Government Job Recruitment"}</h3>
+          <span>{r.job_category || r.category || "Government Job"}</span>
         </div>
 
-        <div className="job-meta">
-
-          <span>
-            ◆ Vacancies:
-            {" "}
-            <b>
-              {r.total_vacancies || "—"}
-            </b>
-          </span>
-
+        <div className="job-meta desktop-job-meta">
+          <span><b>Vacancies:</b> {r.total_vacancies || "See notice"}</span>
           <i />
-
-          <span>
-            Qualification:
-            {" "}
-            <b>
-              {r.qualification ||
-                "See Notification"}
-            </b>
-          </span>
-
-        </div>
-
-        <div className="job-meta">
-
-          <span>
-            ▣ Start:
-            {" "}
-            <b>
-              {dateText(
-                r.application_start_date
-              )}
-            </b>
-          </span>
-
+          <span><b>Qualification:</b> {r.qualification || "See notification"}</span>
           <i />
-
-          <span>
-            ◷ Last Date:
-            {" "}
-            <b>
-              {dateText(r.last_date)}
-            </b>
-          </span>
-
+          <span><b>Start:</b> {dateText(r.application_start_date)}</span>
+          <i />
+          <span><b>Last Date:</b> {dateText(r.last_date)}</span>
         </div>
 
+        <div className="job-info-cubes">
+          <div className="job-info-cube">
+            <small>Vacancies</small>
+            <b>{r.total_vacancies || "See notice"}</b>
+          </div>
+          <div className="job-info-cube">
+            <small>Qualification</small>
+            <b>{r.qualification || "See notification"}</b>
+          </div>
+          <div className="job-info-cube">
+            <small>Start Date</small>
+            <b>{dateText(r.application_start_date)}</b>
+          </div>
+          <div className="job-info-cube job-info-cube-deadline">
+            <small>Last Date</small>
+            <b>{dateText(r.last_date)}</b>
+          </div>
+        </div>
       </div>
 
       <div className="job-card-action">
-
-        <span
-          className={`days-pill ${d.tone}`}
-        >
+        <span className={`days-pill ${d.tone}`}>
           <Clock3 size={13} />
           {d.text}
         </span>
-
         <span className="apply-mini">
-          Apply Now
+          {d.tone === "closed" ? "View Details" : "Apply Now"}
           <ArrowRight size={15} />
         </span>
-
       </div>
-
     </button>
   );
 }
@@ -728,6 +746,7 @@ function JobDetail({
   const web = safeUrl(
     r.official_website_url
   );
+  const instagramPost = safeUrl(r.instagram_post_url);
 
   const related = resources
     .filter(
@@ -769,30 +788,38 @@ function JobDetail({
   return (
     <div className="detail-page detail-reference-page">
 
-      <header className="detail-header">
-
-        <div className="shell detail-head-inner">
-
-          <button
-            className="back-btn"
-            onClick={back}
-          >
-            <ChevronLeft size={17} />
-            Resource Hub
-          </button>
-
-          <Logo />
-
-          <button
-            className="icon-btn"
-            onClick={share}
-          >
-            <Share2 size={18} />
-          </button>
-
-        </div>
-
-      </header>
+      {typeof document !== "undefined" && createPortal(
+        <header className="detail-header job-detail-topbar">
+          <div className="shell detail-head-inner">
+            <div className="resource-hub-trigger-wrap">
+              <button
+                className="back-btn resource-hub-trigger"
+                type="button"
+                onClick={back}
+                aria-label="Go back to previous page"
+              >
+                <ChevronLeft size={17} /> Back
+              </button>
+            </div>
+            <a
+              className="detail-home-brand"
+              href="/"
+              aria-label="SK Digital Service home"
+              onClick={e => {
+                e.preventDefault();
+                if (location.pathname !== "/") {
+                  history.pushState({}, "", "/");
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                } else {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+            >
+              <Logo />
+            </a>
+          </div>
+        </header>
+      , document.body)}
 
       <main className="shell detail-main">
 
@@ -832,8 +859,8 @@ function JobDetail({
 
           <div className="ref-hero-copy">
 
-            <span className="ref-badge">
-              GOVERNMENT JOB
+            <span className={`ref-badge ${d.tone === "closed" ? "is-closed" : ""}`}>
+              {d.tone === "closed" ? "APPLICATION CLOSED" : "GOVERNMENT JOB"}
             </span>
 
             <h1>
@@ -1276,17 +1303,11 @@ function JobDetail({
                   next step toward your career.
                 </p>
 
-                {apply && (
-                  <a
-                    className="ref-apply-btn"
-                    href={apply}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Apply Now
-                    <ArrowRight />
-                  </a>
-                )}
+                {apply && d.tone !== "closed" ? (
+                  <a className="ref-apply-btn" href={apply} target="_blank" rel="noreferrer">Apply Now <ArrowRight /></a>
+                ) : d.tone === "closed" ? (
+                  <span className="ref-closed-notice"><Clock3 size={16}/> Application Closed</span>
+                ) : null}
 
                 {note && (
                   <a
@@ -1527,6 +1548,16 @@ function JobDetail({
 
       </footer>
 
+      {typeof document !== "undefined" && createPortal(
+        <nav className="job-action-dock" aria-label="Job quick actions">
+          {apply && d.tone !== "closed" && <a className="job-dock-apply" href={apply} target="_blank" rel="noreferrer"><WalletCards size={18}/><span>Apply Now</span></a>}
+          {note && <a href={note} target="_blank" rel="noreferrer"><FileText size={18}/><span>Official PDF</span></a>}
+          {instagramPost && <a href={instagramPost} target="_blank" rel="noreferrer"><Instagram size={18}/><span>Instagram</span></a>}
+          <button type="button" className="job-dock-share" onClick={share}><Share2 size={18}/><span>Share</span></button>
+          {d.tone === "closed" && <span className="job-dock-closed"><Clock3 size={17}/> Closed</span>}
+        </nav>
+      , document.body)}
+
     </div>
   );
 }
@@ -1585,6 +1616,8 @@ export default function App() {
     useState("latest");
 
   const [showAllJobs, setShowAllJobs] = useState(false);
+  const [jobStatusFilter, setJobStatusFilter] = useState("all");
+  const [jobSort, setJobSort] = useState("newest");
 
   const [mobileNav, setMobileNav] =
     useState(false);
@@ -1628,6 +1661,15 @@ export default function App() {
       );
 
   }, []);
+
+  // Make the Jobs hub the first visible section whenever the homepage opens.
+  useEffect(() => {
+    if (route !== "/" || loading) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById("latest")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 140);
+    return () => window.clearTimeout(timer);
+  }, [route, loading]);
 
   useEffect(() => {
 
@@ -1755,32 +1797,44 @@ export default function App() {
     }
 
     if (q) {
-      arr = arr.filter(
-        r =>
-          [
-            r.title,
-            r.organization,
-            r.post_name,
-            r.qualification,
-            r.job_category,
-            r.category,
-            ...(r.tags || [])
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase()
-            .includes(q)
-      );
+      arr = arr.filter(r => {
+        const searchable = [
+          r.title, r.organization, r.post_name, r.qualification,
+          r.eligibility, r.job_category, r.category, r.job_location,
+          r.short_description, r.description, r.full_description,
+          r.age_limit, r.application_fee, r.total_vacancies,
+          r.last_date, ...(Array.isArray(r.tags) ? r.tags : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return searchable.includes(q);
+      });
     }
 
-    return arr.sort(
-      publishedSort
-    );
+    if (jobStatusFilter === "closed") {
+      arr = arr.filter(r => deadline(r.last_date).tone === "closed");
+    } else if (jobStatusFilter === "open") {
+      arr = arr.filter(r => ["open", "soon", "urgent"].includes(deadline(r.last_date).tone));
+    } else if (jobStatusFilter === "closing") {
+      arr = arr.filter(r => ["soon", "urgent"].includes(deadline(r.last_date).tone));
+    }
+
+    return arr.sort((a, b) => {
+      if (jobSort === "deadline") {
+        const da = a.last_date ? new Date(`${a.last_date}T23:59:59`).getTime() : Number.MAX_SAFE_INTEGER;
+        const db = b.last_date ? new Date(`${b.last_date}T23:59:59`).getTime() : Number.MAX_SAFE_INTEGER;
+        return da - db;
+      }
+      if (jobSort === "vacancies") {
+        return (Number(b.total_vacancies) || 0) - (Number(a.total_vacancies) || 0);
+      }
+      return publishedSort(a, b);
+    });
 
   }, [
     gov,
     selectedCat,
-    search
+    search,
+    jobStatusFilter,
+    jobSort
   ]);
 
   const wa =
@@ -2096,7 +2150,7 @@ export default function App() {
 
               </div>
 
-              <div>
+              <div className="hero-deadline-wrap">
 
                 {nearest ? (
                   <CountdownCard
@@ -2245,6 +2299,25 @@ export default function App() {
                   <ArrowRight size={16} />
                 </button>
 
+              </div>
+
+              <div className="jobs-toolbox" role="search" aria-label="Find and filter government jobs">
+                <label className="jobs-search-field">
+                  <Search size={19} aria-hidden="true" />
+                  <input type="search" value={search} onChange={e => { setSearch(e.target.value); setShowAllJobs(true); }} placeholder="Search by job title, department, qualification, location…" aria-label="Search published jobs" />
+                  {search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={17}/></button>}
+                </label>
+                <label className="jobs-filter-field"><span>Status</span>
+                  <select value={jobStatusFilter} onChange={e => setJobStatusFilter(e.target.value)} aria-label="Filter jobs by application status">
+                    <option value="all">All jobs</option><option value="open">Applications open</option><option value="closing">Closing soon</option><option value="closed">Application closed</option>
+                  </select>
+                </label>
+                <label className="jobs-filter-field"><span>Sort by</span>
+                  <select value={jobSort} onChange={e => setJobSort(e.target.value)} aria-label="Sort jobs">
+                    <option value="newest">Recently published</option><option value="deadline">Last date (nearest)</option><option value="vacancies">Vacancies (highest)</option>
+                  </select>
+                </label>
+                <div className="jobs-result-count"><b>{filtered.length}</b><span>{filtered.length === 1 ? "job found" : "jobs found"}</span></div>
               </div>
 
               {loading ? (
@@ -2433,12 +2506,6 @@ export default function App() {
           )}
 
           {/* =================================================
-              FEATURED PRODUCTS
-          ================================================= */}
-
-          <ProductsSection products={products} />
-
-          {/* =================================================
               WHY SK DIGITAL SERVICE
           ================================================= */}
 
@@ -2494,6 +2561,8 @@ export default function App() {
 
             </section>
           )}
+
+          <ProductsSection products={products} />
 
         </main>
 
