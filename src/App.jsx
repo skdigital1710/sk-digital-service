@@ -492,7 +492,9 @@ function Header({
 
   return (
     <>
-    <header className="site-header">
+    <div className="home-header-spacer" aria-hidden="true" />
+    {typeof document !== "undefined" && createPortal(
+    <header className="site-header home-fixed-header">
 
       <div className="shell header-inner">
 
@@ -631,6 +633,7 @@ function Header({
 
       </div>
     </header>
+    , document.body)}
     {typeof document !== "undefined" && createPortal(
     <nav
       className="mobile-bottom-nav"
