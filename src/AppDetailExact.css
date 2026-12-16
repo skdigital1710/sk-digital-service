@@ -175,3 +175,97 @@
   .detail-reference-page .detail-main{padding-top:76px!important}
   body>.job-action-dock>button.job-dock-share{font-size:8px!important}
 }
+
+
+/* Mobile-first resource detail cards + animated glass header */
+.detail-reference-page .detail-header{
+  position:sticky!important;top:0!important;z-index:260!important;
+  overflow:hidden;border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:0 0 22px 22px!important;
+  background:linear-gradient(115deg,rgba(255,255,255,.82),rgba(225,240,255,.72),rgba(255,255,255,.84))!important;
+  box-shadow:0 12px 34px rgba(9,62,125,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(185%)!important;
+  backdrop-filter:blur(28px) saturate(185%)!important;
+}
+.detail-reference-page .detail-header:before{
+  content:"";position:absolute;inset:-80% -30%;pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.44) 48%,transparent 61%);
+  transform:translateX(-35%);animation:skResourceGlassSweep 8s ease-in-out infinite;
+}
+@keyframes skResourceGlassSweep{0%,35%{transform:translateX(-35%)}75%,100%{transform:translateX(35%)}}
+.detail-reference-page .detail-head-inner{position:relative;z-index:1}
+.detail-reference-page .detail-home-brand{display:flex;align-items:center;justify-content:center;justify-self:end;min-width:0;text-decoration:none;border-radius:15px;transition:transform .2s ease,filter .2s ease}
+.detail-reference-page .detail-home-brand:hover{transform:translateY(-1px);filter:drop-shadow(0 5px 10px rgba(7,75,150,.18))}
+.detail-reference-page .detail-home-brand .sk-logo{display:block;max-width:100%}
+.detail-reference-page .ref-hero,.detail-reference-page .ref-stat,.detail-reference-page .ref-detail-layout .info-block,
+.detail-reference-page .ref-apply-card,.detail-reference-page .ref-quick-card,.detail-reference-page .share-card{
+  min-width:0;max-width:100%;box-sizing:border-box;
+}
+.detail-reference-page .ref-detail-layout>*{min-width:0}
+.detail-reference-page .ref-detail-layout .info-block{overflow:hidden}
+.detail-reference-page .ref-overview-row>*{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.detail-reference-page .ref-elig-grid>div{min-width:0;overflow-wrap:anywhere}
+.detail-reference-page .ref-elig-grid b{overflow-wrap:anywhere}
+.detail-reference-page .ref-detail-layout .link-list a{min-width:0;gap:10px;overflow-wrap:anywhere}
+.detail-reference-page .ref-detail-layout .link-list a span{min-width:0;overflow-wrap:anywhere}
+.detail-reference-page .ref-detail-layout .description{overflow-wrap:anywhere}
+@media(max-width:800px){
+  .detail-reference-page .detail-header{
+    position:fixed!important;top:8px!important;left:10px!important;right:10px!important;
+    width:auto!important;height:62px!important;min-height:62px!important;
+    border-radius:19px!important;
+  }
+  body>.job-detail-topbar .detail-head-inner{
+    height:62px!important;min-height:62px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;gap:9px!important;
+    padding:0 12px!important;
+  }
+  .detail-reference-page .back-btn{min-width:0;max-width:100%;height:40px!important;padding:0 11px!important;border-radius:13px!important;white-space:nowrap}
+  .detail-reference-page .detail-home-brand{width:116px;max-width:34vw;overflow:hidden}
+  .detail-reference-page .detail-home-brand .sk-logo{width:116px!important;height:43px!important;object-fit:contain}
+  .detail-reference-page .detail-main{padding-top:86px!important;padding-bottom:42px!important}
+  .detail-reference-page .breadcrumbs{max-width:100%;font-size:10px;gap:6px}
+  .detail-reference-page .ref-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:16px!important;border-radius:20px!important}
+  .detail-reference-page .ref-org-logo{width:72px;height:72px;justify-self:start}
+  .detail-reference-page .ref-hero-copy{min-width:0}
+  .detail-reference-page .ref-hero h1{font-size:clamp(23px,6vw,30px)!important;line-height:1.08!important;overflow-wrap:anywhere}
+  .detail-reference-page .ref-hero-art{width:100%;height:clamp(170px,48vw,225px)!important;min-width:0}
+  .detail-reference-page .ref-hero-summary{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
+    margin:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;border-radius:14px!important}
+  .detail-reference-page .ref-hero-summary div{min-width:0;padding:10px 7px 9px 29px!important;min-height:62px!important}
+  .detail-reference-page .ref-hero-summary svg{left:7px!important;top:17px!important;width:16px!important;height:16px!important}
+  .detail-reference-page .ref-hero-summary small{font-size:8px!important}
+  .detail-reference-page .ref-hero-summary b{font-size:clamp(8px,2.4vw,10px)!important;overflow-wrap:anywhere}
+  .detail-reference-page .ref-stat-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:10px!important;border-radius:18px!important}
+  .detail-reference-page .ref-stat{min-height:102px!important;padding:12px!important;border-radius:14px!important}
+  .detail-reference-page .ref-stat b{font-size:clamp(13px,3.6vw,16px)!important;overflow-wrap:anywhere}
+  .detail-reference-page .ref-detail-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .detail-reference-page .ref-detail-layout .detail-side{order:-1!important;width:100%;min-width:0}
+  .detail-reference-page .ref-detail-layout .sticky{position:static!important}
+  .detail-reference-page .ref-apply-card,.detail-reference-page .ref-quick-card,.detail-reference-page .share-card{width:100%;border-radius:17px!important}
+  .detail-reference-page .ref-elig-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:10px!important}
+  .detail-reference-page .ref-elig-grid>div{min-height:0;padding:11px!important;border-radius:12px!important;gap:8px!important}
+  .detail-reference-page .ref-elig-grid b{font-size:10px!important}
+  .detail-reference-page .ref-overview{padding:0 9px!important}
+  .detail-reference-page .ref-overview-row{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:4px!important;font-size:10px!important}
+  .detail-reference-page .ref-overview-row span,.detail-reference-page .ref-overview-row b{padding:9px 7px!important}
+  .detail-reference-page .ref-detail-layout .block-title{padding:0 13px!important}
+  .detail-reference-page .ref-detail-layout .block-title h2{font-size:15px!important}
+  .detail-reference-page .ref-detail-layout .link-list{padding:9px!important}
+  .detail-reference-page .ref-detail-layout .link-list a{padding:11px!important;border-radius:12px!important}
+}
+@media(max-width:420px){
+  .detail-reference-page .detail-home-brand{width:100px;max-width:31vw}
+  .detail-reference-page .detail-home-brand .sk-logo{width:100px!important}
+  .detail-reference-page .back-btn{font-size:10px!important;padding:0 8px!important}
+  .detail-reference-page .ref-hero-summary div{padding-left:25px!important}
+  .detail-reference-page .ref-hero-summary svg{left:5px!important;width:14px!important}
+  .detail-reference-page .ref-hero-summary small{font-size:7px!important}
+  .detail-reference-page .ref-stat-grid{gap:7px!important;padding:8px!important}
+  .detail-reference-page .ref-stat{padding:10px!important;min-height:94px!important}
+  .detail-reference-page .ref-elig-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .detail-reference-page .detail-header:before{animation:none!important}
+  .detail-reference-page .detail-home-brand{transition:none!important}
+}
