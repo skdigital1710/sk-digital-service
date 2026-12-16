@@ -739,18 +739,6 @@ function JobDetail({
   onBack,
   wa
 }) {
-  const [resourceHubOpen, setResourceHubOpen] = useState(false);
-  const [resourceHubIndex, setResourceHubIndex] = useState(0);
-  const hubItems = resources
-    .filter(x => x.is_published && x.id !== r.id)
-    .sort(publishedSort)
-    .slice(0, 8);
-  const openHubResource = item => {
-    setResourceHubOpen(false);
-    history.pushState({}, "", `/resource/${item.slug || item.id}`);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
   const d = deadline(r.last_date);
 
   const apply = safeUrl(r.apply_url);
@@ -805,48 +793,13 @@ function JobDetail({
           <div className="shell detail-head-inner">
             <div className="resource-hub-trigger-wrap">
               <button
-                className={`back-btn resource-hub-trigger${resourceHubOpen ? " is-open" : ""}`}
-                onClick={() => { setResourceHubOpen(v => !v); setResourceHubIndex(0); }}
-                aria-expanded={resourceHubOpen}
-                aria-haspopup="dialog"
+                className="back-btn resource-hub-trigger"
+                type="button"
+                onClick={back}
+                aria-label="Go back to previous page"
               >
-                <ChevronLeft size={17} /> Resource Hub
-                <span className="resource-hub-trigger-count">{hubItems.length}</span>
-                <ChevronRight className="resource-hub-trigger-chevron" size={15} />
+                <ChevronLeft size={17} /> Back
               </button>
-              {resourceHubOpen && (
-                <div className="resource-hub-popover" role="dialog" aria-label="Explore latest resources">
-                  <div className="resource-hub-popover-head">
-                    <div><span>SK RESOURCE HUB</span><b>Explore latest updates</b></div>
-                    <button type="button" onClick={() => setResourceHubOpen(false)} aria-label="Close Resource Hub"><X size={18}/></button>
-                  </div>
-                  {hubItems.length > 0 ? (
-                    <>
-                      <div className="resource-hub-carousel-window">
-                        <div className="resource-hub-carousel-track" style={{ transform: `translateX(-${resourceHubIndex * 100}%)` }}>
-                          {hubItems.map((item, index) => (
-                            <button className="resource-hub-slide" type="button" key={item.id} onClick={() => openHubResource(item)}>
-                              <span className="resource-hub-slide-index">0{index + 1} / {String(hubItems.length).padStart(2,"0")}</span>
-                              <span className="resource-hub-slide-category">{item.job_category || item.category || "LATEST UPDATE"}</span>
-                              <b>{item.title || "Latest Government Update"}</b>
-                              <small>{item.organization || "SK DIGITAL SERVICE"} · {dateText(item.published_at || item.created_at)}</small>
-                              <span className="resource-hub-slide-cta">View details <ArrowRight size={15}/></span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="resource-hub-carousel-controls">
-                        <span>{resourceHubIndex + 1} of {hubItems.length}</span>
-                        <div>
-                          <button type="button" onClick={() => setResourceHubIndex(i => (i - 1 + hubItems.length) % hubItems.length)} aria-label="Previous resource"><ChevronLeft size={17}/></button>
-                          <button type="button" onClick={() => setResourceHubIndex(i => (i + 1) % hubItems.length)} aria-label="Next resource"><ChevronRight size={17}/></button>
-                        </div>
-                      </div>
-                    </>
-                  ) : <p className="resource-hub-empty">New resources will appear here when published.</p>}
-                  <button className="resource-hub-back-all" type="button" onClick={back}>Back to all jobs <ArrowRight size={15}/></button>
-                </div>
-              )}
             </div>
             <a
               className="detail-home-brand"
