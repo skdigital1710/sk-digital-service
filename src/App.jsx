@@ -668,105 +668,53 @@ function Header({
 
 function JobCard({ r, onOpen }) {
   const d = deadline(r.last_date);
-  const { requestAccess } =
-    useSocialFollowGate();
+  const { requestAccess } = useSocialFollowGate();
 
   return (
     <button
       className="job-list-card"
-      onClick={() =>
-        requestAccess(() =>
-          onOpen(r)
-        )
-      }
+      onClick={() => requestAccess(() => onOpen(r))}
     >
-
       <div className="job-logo-wrap">
         <Thumb r={r} />
       </div>
 
       <div className="job-main-copy">
-
         <div className="job-title-row">
-
-          <h3>
-            {r.title ||
-              "Government Job Recruitment"}
-          </h3>
-
-          <span>
-            {r.job_category ||
-              r.category ||
-              "Government Job"}
-          </span>
-
+          <h3>{r.title || "Government Job Recruitment"}</h3>
+          <span>{r.job_category || r.category || "Government Job"}</span>
         </div>
 
-        <div className="job-meta">
-
-          <span>
-            ◆ Vacancies:
-            {" "}
-            <b>
-              {r.total_vacancies || "—"}
-            </b>
-          </span>
-
-          <i />
-
-          <span>
-            Qualification:
-            {" "}
-            <b>
-              {r.qualification ||
-                "See Notification"}
-            </b>
-          </span>
-
+        <div className="job-info-cubes">
+          <div className="job-info-cube">
+            <small>Vacancies</small>
+            <b>{r.total_vacancies || "See notice"}</b>
+          </div>
+          <div className="job-info-cube">
+            <small>Qualification</small>
+            <b>{r.qualification || "See notification"}</b>
+          </div>
+          <div className="job-info-cube">
+            <small>Start Date</small>
+            <b>{dateText(r.application_start_date)}</b>
+          </div>
+          <div className="job-info-cube job-info-cube-deadline">
+            <small>Last Date</small>
+            <b>{dateText(r.last_date)}</b>
+          </div>
         </div>
-
-        <div className="job-meta">
-
-          <span>
-            ▣ Start:
-            {" "}
-            <b>
-              {dateText(
-                r.application_start_date
-              )}
-            </b>
-          </span>
-
-          <i />
-
-          <span>
-            ◷ Last Date:
-            {" "}
-            <b>
-              {dateText(r.last_date)}
-            </b>
-          </span>
-
-        </div>
-
       </div>
 
       <div className="job-card-action">
-
-        <span
-          className={`days-pill ${d.tone}`}
-        >
+        <span className={`days-pill ${d.tone}`}>
           <Clock3 size={13} />
           {d.text}
         </span>
-
         <span className="apply-mini">
           {d.tone === "closed" ? "View Details" : "Apply Now"}
           <ArrowRight size={15} />
         </span>
-
       </div>
-
     </button>
   );
 }
