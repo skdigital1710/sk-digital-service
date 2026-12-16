@@ -327,3 +327,36 @@
   .resource-hub-popover{position:fixed;top:78px;left:12px;width:calc(100vw - 24px);max-width:420px;z-index:1000}
 }
 @media(prefers-reduced-motion:reduce){.resource-hub-popover,.resource-hub-carousel-track,.resource-hub-trigger-chevron{animation:none!important;transition:none!important}}
+
+
+/* FINAL DESKTOP HEADER POSITION FIX — loaded after App.css */
+@media screen and (min-width:801px) {
+  html body > header.site-header.home-fixed-header {
+    position:fixed!important;
+    inset:0 0 auto 0!important;
+    top:0!important;
+    bottom:auto!important;
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    height:78px!important;
+    min-height:78px!important;
+    margin:0!important;
+    transform:none!important;
+    z-index:2147483000!important;
+  }
+  html body > header.site-header.home-fixed-header .header-inner {
+    height:78px!important;
+    min-height:78px!important;
+  }
+  html body .home-header-spacer {
+    display:block!important;
+    height:78px!important;
+    min-height:78px!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+}
