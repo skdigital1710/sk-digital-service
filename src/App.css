@@ -1958,3 +1958,94 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){
   .category-row button,.category-row span{transition:none!important}
 }
+
+
+/* JOB CARDS — premium 3D depth, raised glass edge and responsive spacing */
+.public-site .job-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:11px!important;
+  padding:12px!important;
+}
+.public-site .job-list-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  border-bottom:1px solid rgba(255,255,255,.92)!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(245,250,255,.96) 58%,rgba(231,242,255,.9) 100%)!important;
+  box-shadow:
+    0 9px 20px rgba(9,54,108,.10),
+    0 2px 5px rgba(9,54,108,.06),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(45,105,170,.08)!important;
+  transform:translateY(0) translateZ(0)!important;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease,background .25s ease!important;
+}
+.public-site .job-list-card::before{
+  content:""!important;
+  position:absolute!important;inset:1px!important;
+  border-radius:15px!important;pointer-events:none!important;z-index:-1!important;
+  background:linear-gradient(125deg,rgba(255,255,255,.72),transparent 45%,rgba(204,226,250,.16))!important;
+}
+.public-site .job-list-card::after{
+  content:""!important;
+  position:absolute!important;left:0!important;top:14px!important;bottom:14px!important;
+  width:3px!important;border-radius:0 5px 5px 0!important;
+  background:linear-gradient(180deg,#58a9ff,#0757c9)!important;
+  opacity:.72!important;pointer-events:none!important;
+}
+.public-site .job-list-card:hover{
+  transform:translateY(-3px)!important;
+  border-color:rgba(65,142,220,.38)!important;
+  background:linear-gradient(145deg,#fff 0%,#f5faff 65%,#e8f3ff 100%)!important;
+  box-shadow:0 16px 30px rgba(9,54,108,.16),0 4px 9px rgba(9,54,108,.08),inset 0 1px 0 #fff!important;
+}
+.public-site .job-list-card:active{
+  transform:translateY(-1px) scale(.995)!important;
+  box-shadow:0 5px 12px rgba(9,54,108,.12),inset 0 1px 0 #fff!important;
+}
+.public-site .job-logo-wrap .thumb-fallback,
+.public-site .job-logo-wrap .thumb-image{
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 5px 13px rgba(7,48,100,.15),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+.public-site .job-title-row h3{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.public-site .days-pill{
+  border:1px solid rgba(40,105,175,.10)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(20,65,120,.06)!important;
+}
+.public-site .apply-mini{
+  border:1px solid rgba(7,87,201,.13)!important;
+  border-radius:9px!important;
+  padding:6px 8px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(224,239,255,.86))!important;
+  box-shadow:0 3px 8px rgba(7,67,135,.10),inset 0 1px 0 #fff!important;
+}
+.public-site .related-grid button{
+  border:1px solid rgba(255,255,255,.94)!important;
+  background:linear-gradient(145deg,#fff,#edf5ff)!important;
+  box-shadow:0 8px 18px rgba(9,54,108,.10),inset 0 1px 0 #fff!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+.public-site .related-grid button:hover{
+  transform:translateY(-3px)!important;
+  border-color:rgba(65,142,220,.4)!important;
+  box-shadow:0 14px 25px rgba(9,54,108,.15),inset 0 1px 0 #fff!important;
+}
+@media(max-width:560px){
+  .public-site .job-list{gap:9px!important;padding:5px 0!important}
+  .public-site .job-list-card{
+    border:1px solid rgba(255,255,255,.96)!important;
+    border-radius:15px!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(235,245,255,.94))!important;
+    box-shadow:0 7px 16px rgba(9,54,108,.11),0 2px 4px rgba(9,54,108,.05),inset 0 1px 0 #fff!important;
+  }
+  .public-site .job-list-card::after{top:11px!important;bottom:11px!important;width:2px!important}
+  .public-site .job-list-card:hover{transform:none!important}
+  .public-site .job-list-card:active{transform:scale(.99)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .public-site .job-list-card,.public-site .related-grid button{transition:none!important}
+}
