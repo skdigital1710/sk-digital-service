@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight, Bell, BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronLeft,
   ChevronRight, Clock3, Copy, ExternalLink, FileText, Flame, Globe2, GraduationCap,
-  Grid3x3, IndianRupee, Instagram, Landmark, Link2, MapPin, Menu, MessageCircle,
+  Grid3x3, Home, IndianRupee, Instagram, Landmark, Link2, MapPin, Menu, MessageCircle,
   Moon, Search, Send, Share2, ShieldCheck, Sparkles, Star, Sun, TrainFront, Users,
   WalletCards, X, Youtube, Zap
 } from "lucide-react";
@@ -486,6 +486,7 @@ function Header({
   onToggleTheme
 }) {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [activeBottomNav, setActiveBottomNav] = useState(0);
 
   return (
     <header className="site-header">
@@ -556,6 +557,29 @@ function Header({
           <a href="#about">
             ● <span>About</span>
           </a>
+        </nav>
+
+        <nav
+          className="mobile-bottom-nav"
+          aria-label="Quick navigation"
+          style={{ "--active-index": activeBottomNav }}
+        >
+          <span className="mobile-bottom-indicator" aria-hidden="true" />
+          <a href="/" className={activeBottomNav===0?"is-active":""} aria-current={activeBottomNav===0?"page":undefined} onClick={() => setActiveBottomNav(0)}>
+            <Home size={19}/><span>Home</span>
+          </a>
+          <a href="#latest" className={activeBottomNav===1?"is-active":""} aria-current={activeBottomNav===1?"location":undefined} onClick={() => setActiveBottomNav(1)}>
+            <BriefcaseBusiness size={19}/><span>Jobs</span>
+          </a>
+          <a href="#categories" className={activeBottomNav===2?"is-active":""} aria-current={activeBottomNav===2?"location":undefined} onClick={() => setActiveBottomNav(2)}>
+            <Grid3x3 size={19}/><span>Explore</span>
+          </a>
+          <a href="/products" className={activeBottomNav===3?"is-active":""} aria-current={activeBottomNav===3?"page":undefined} onClick={() => setActiveBottomNav(3)}>
+            <WalletCards size={19}/><span>Store</span>
+          </a>
+          <button type="button" className={activeBottomNav===4?"is-active":""} onClick={() => {setActiveBottomNav(4);onMenu();}}>
+            <Menu size={19}/><span>More</span>
+          </button>
         </nav>
 
         <div className="header-tools">
