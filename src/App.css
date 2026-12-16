@@ -1788,3 +1788,30 @@ input,select,textarea{max-width:100%;min-width:0}
     pointer-events:auto!important;
   }
 }
+
+
+/* Final mobile page order + persistent SK identity */
+@media(max-width:760px){
+  .public-site .site-header{
+    position:sticky!important;top:0!important;z-index:220!important;
+    background:rgba(255,255,255,.94)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+    backdrop-filter:blur(22px) saturate(165%)!important;
+  }
+  .public-site .hero-grid{
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;gap:14px!important;
+  }
+  .public-site .hero-deadline-wrap{order:-1!important;width:100%!important}
+  .public-site .hero-copy{order:0!important;width:100%!important}
+  .public-site .hero-illustration{order:1!important;width:100%!important}
+  .public-site .hero-floating-product{display:none!important}
+  .public-site .products-showcase{margin:20px auto 22px!important}
+  .all-products-page .products-page-brandbar{
+    position:sticky!important;top:0!important;z-index:220!important;
+    background:rgba(255,255,255,.95)!important;
+  }
+  .products-page-brandbar .header-inner{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important}
+  .products-page-brandbar .brand{flex:1!important}
+  .products-page-brandbar .products-back-link{white-space:nowrap!important;font-size:10px!important}
+}
