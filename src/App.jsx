@@ -827,30 +827,16 @@ function JobDetail({
   return (
     <div className="detail-page detail-reference-page">
 
-      <header className="detail-header">
-
-        <div className="shell detail-head-inner">
-
-          <button
-            className="back-btn"
-            onClick={back}
-          >
-            <ChevronLeft size={17} />
-            Resource Hub
-          </button>
-
-          <Logo />
-
-          <button
-            className="icon-btn"
-            onClick={share}
-          >
-            <Share2 size={18} />
-          </button>
-
-        </div>
-
-      </header>
+      {typeof document !== "undefined" && createPortal(
+        <header className="detail-header job-detail-topbar">
+          <div className="shell detail-head-inner">
+            <button className="back-btn" onClick={back}>
+              <ChevronLeft size={17} /> Resource Hub
+            </button>
+            <Logo />
+          </div>
+        </header>
+      , document.body)}
 
       <main className="shell detail-main">
 
@@ -1584,6 +1570,7 @@ function JobDetail({
           {apply && d.tone !== "closed" && <a className="job-dock-apply" href={apply} target="_blank" rel="noreferrer"><WalletCards size={18}/><span>Apply Now</span></a>}
           {note && <a href={note} target="_blank" rel="noreferrer"><FileText size={18}/><span>Official PDF</span></a>}
           {instagramPost && <a href={instagramPost} target="_blank" rel="noreferrer"><Instagram size={18}/><span>Instagram</span></a>}
+          <button type="button" className="job-dock-share" onClick={share}><Share2 size={18}/><span>Share</span></button>
           {d.tone === "closed" && <span className="job-dock-closed"><Clock3 size={17}/> Closed</span>}
         </nav>
       , document.body)}
