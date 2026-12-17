@@ -360,6 +360,15 @@ function PopupPromotion({ p, pageKey }) {
     return () => window.clearTimeout(timer);
   }, [p?.id, pageKey]);
 
+  useEffect(() => {
+    if (!visible) return undefined;
+    const onKeyDown = event => {
+      if (event.key === "Escape") setVisible(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [visible]);
+
   if (!p || !visible) return null;
   const url = safeUrl(p.button_url);
 
@@ -368,13 +377,21 @@ function PopupPromotion({ p, pageKey }) {
       if (e.target === e.currentTarget) setVisible(false);
     }}>
       <section className="sk-ad-popup" role="dialog" aria-modal="true" aria-label={p.title || "Advertisement"}>
+        <div className="sk-ad-popup-orbit" aria-hidden="true" />
         <button className="sk-ad-popup-close" type="button" onClick={() => setVisible(false)} aria-label="Close advertisement">×</button>
-        {p.image_url && <img src={p.image_url} alt="" loading="lazy" />}
+        <div className="sk-ad-popup-media">
+          {p.image_url ? <img src={p.image_url} alt={p.title || "Sponsored promotion"} loading="eager" /> : <div className="sk-ad-popup-image-fallback">SK <span>SPONSORED</span></div>}
+          <span className="sk-ad-popup-sponsored">SPONSORED</span>
+        </div>
         <div className="sk-ad-popup-copy">
-          <span>SPONSORED</span>
-          <h2>{p.title}</h2>
+          <span className="sk-ad-popup-eyebrow">A FEATURED PARTNER</span>
+          <h2>{p.title || "A special offer for you"}</h2>
           {p.description && <p>{p.description}</p>}
-          {url && <a href={url} target="_blank" rel="noreferrer">{p.button_text || "View Now"} <ArrowRight size={16}/></a>}
+          <div className="sk-ad-popup-actions">
+            {url ? <a className="sk-ad-popup-visit" href={url} target="_blank" rel="noopener noreferrer">Visit <ArrowRight size={17}/></a> : <span className="sk-ad-popup-no-link">More details coming soon</span>}
+            <button className="sk-ad-popup-dismiss" type="button" onClick={() => setVisible(false)}>Close</button>
+          </div>
+          <small className="sk-ad-popup-footnote">Sponsored message · SK DIGITAL SERVICE</small>
         </div>
       </section>
     </div>
