@@ -539,27 +539,28 @@ function Header({
           <a
             className="active"
             href="/"
+            onClick={() => onMenu(false)}
           >
             ⌂ <span>Home</span>
           </a>
 
-          <a href="#latest">
+          <a href="#latest" onClick={() => onMenu(false)}>
             🔥 <span>Latest Jobs</span>
           </a>
 
-          <a href="#categories">
+          <a href="#categories" onClick={() => onMenu(false)}>
             ▦ <span>All Categories</span>
           </a>
 
-          <a href="/products">
+          <a href="/products" onClick={() => onMenu(false)}>
             ✦ <span>Products</span>
           </a>
 
-          <a href="#resources">
+          <a href="#resources" onClick={() => onMenu(false)}>
             ▣ <span>Resources</span>
           </a>
 
-          <a href="#about">
+          <a href="#about" onClick={() => onMenu(false)}>
             ● <span>About</span>
           </a>
         </nav>
@@ -621,7 +622,7 @@ function Header({
           <button
             className="mobile-menu"
             type="button"
-            onClick={onMenu}
+            onClick={() => onMenu(!openMenu)}
             aria-label={openMenu ? "Close navigation" : "Open navigation"}
             aria-expanded={openMenu}
             aria-controls="sk-primary-navigation"
@@ -641,19 +642,19 @@ function Header({
       style={{ "--active-index": activeBottomNav }}
     >
       <span className="mobile-bottom-indicator" aria-hidden="true" />
-      <a href="/" className={activeBottomNav===0?"is-active":""} aria-current={activeBottomNav===0?"page":undefined} onClick={() => setActiveBottomNav(0)}>
+      <a href="/" className={activeBottomNav===0?"is-active":""} aria-current={activeBottomNav===0?"page":undefined} onClick={() => {setActiveBottomNav(0);onMenu(false);}}>
         <Home size={19}/><span>Home</span>
       </a>
-      <a href="#latest" className={activeBottomNav===1?"is-active":""} aria-current={activeBottomNav===1?"location":undefined} onClick={() => setActiveBottomNav(1)}>
+      <a href="#latest" className={activeBottomNav===1?"is-active":""} aria-current={activeBottomNav===1?"location":undefined} onClick={() => {setActiveBottomNav(1);onMenu(false);}}>
         <BriefcaseBusiness size={19}/><span>Jobs</span>
       </a>
-      <a href="#categories" className={activeBottomNav===2?"is-active":""} aria-current={activeBottomNav===2?"location":undefined} onClick={() => setActiveBottomNav(2)}>
+      <a href="#categories" className={activeBottomNav===2?"is-active":""} aria-current={activeBottomNav===2?"location":undefined} onClick={() => {setActiveBottomNav(2);onMenu(false);}}>
         <Grid3x3 size={19}/><span>Explore</span>
       </a>
-      <a href="/products" className={activeBottomNav===3?"is-active":""} aria-current={activeBottomNav===3?"page":undefined} onClick={() => setActiveBottomNav(3)}>
+      <a href="/products" className={activeBottomNav===3?"is-active":""} aria-current={activeBottomNav===3?"page":undefined} onClick={() => {setActiveBottomNav(3);onMenu(false);}}>
         <WalletCards size={19}/><span>Store</span>
       </a>
-      <button type="button" className={activeBottomNav===4?"is-active":""} onClick={() => {setActiveBottomNav(4);onMenu();}}>
+      <button type="button" className={activeBottomNav===4?"is-active":""} onClick={() => {setActiveBottomNav(4);onMenu(!openMenu);}}>
         <Menu size={19}/><span>More</span>
       </button>
     </nav>
@@ -1953,11 +1954,7 @@ export default function App() {
           search={search}
           setSearch={setSearch}
           openMenu={mobileNav}
-          onMenu={() =>
-            setMobileNav(
-              v => !v
-            )
-          }
+          onMenu={setMobileNav}
           dark={dark}
           onToggleTheme={() =>
             setDark(
