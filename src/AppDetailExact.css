@@ -389,3 +389,183 @@
     margin-inline:auto!important;
   }
 }
+
+
+/* =========================================================
+   RESOURCE DETAIL — RESPONSIVE GLASS HEADER + MOBILE CARDS
+   ========================================================= */
+body>.job-detail-topbar {
+  position:sticky!important;
+  top:0!important;
+  z-index:9990!important;
+  width:100%!important;
+  min-height:76px!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  border-left:0!important;border-right:0!important;border-top:0!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(70,151,255,.13),transparent 42%),
+    linear-gradient(120deg,rgba(255,255,255,.86),rgba(237,246,255,.78) 55%,rgba(255,248,239,.76))!important;
+  box-shadow:0 12px 34px rgba(8,52,105,.12),inset 0 1px 0 rgba(255,255,255,.98)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(180%)!important;
+  backdrop-filter:blur(28px) saturate(180%)!important;
+  transition:background .25s ease,box-shadow .25s ease!important;
+}
+body>.job-detail-topbar:before {
+  content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),rgba(80,153,245,.3),transparent);
+}
+body>.job-detail-topbar .detail-head-inner {
+  width:min(100% - 40px,1420px)!important;
+  max-width:1420px!important;
+  height:76px!important;min-height:76px!important;
+  margin:0 auto!important;padding:0!important;
+  display:grid!important;grid-template-columns:1fr auto!important;
+  align-items:center!important;gap:18px!important;
+}
+body>.job-detail-topbar .resource-hub-trigger-wrap {justify-self:start!important;min-width:0!important}
+body>.job-detail-topbar .back-btn {
+  min-height:44px!important;height:44px!important;padding:0 17px!important;
+  border:1px solid rgba(255,255,255,.92)!important;border-radius:15px!important;
+  color:#0a4b91!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(225,239,255,.76))!important;
+  box-shadow:0 7px 20px rgba(11,73,143,.1),inset 0 1px 0 #fff!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  font:850 13px/1 Poppins,system-ui,sans-serif!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+body>.job-detail-topbar .back-btn:hover {transform:translateY(-2px)!important;box-shadow:0 11px 24px rgba(11,73,143,.16),inset 0 1px 0 #fff!important}
+body>.job-detail-topbar .detail-home-brand {
+  justify-self:end!important;display:flex!important;align-items:center!important;gap:11px!important;
+  min-width:0!important;padding:7px 13px 7px 9px!important;
+  border:1px solid rgba(255,255,255,.92)!important;border-radius:17px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(231,242,255,.68))!important;
+  box-shadow:0 7px 22px rgba(12,67,128,.08),inset 0 1px 0 #fff!important;
+  text-decoration:none!important;
+}
+body>.job-detail-topbar .detail-home-brand .sk-logo {
+  display:block!important;width:56px!important;height:48px!important;max-width:56px!important;
+  object-fit:contain!important;flex:0 0 56px!important;
+}
+.detail-home-brand-copy {display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.detail-home-brand-copy b {color:#0b3977!important;font:900 11px/1.15 Poppins,system-ui,sans-serif!important;letter-spacing:.25px!important;white-space:nowrap!important}
+.detail-home-brand-copy small {color:#e47a17!important;font:900 8px/1.1 Poppins,system-ui,sans-serif!important;letter-spacing:1.65px!important}
+.detail-reference-page .detail-main {width:min(100% - 40px,1420px)!important;max-width:1420px!important}
+.detail-reference-page .breadcrumbs {min-width:0!important}
+.ref-stat-grid {grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.ref-stat,.ref-detail-layout .info-block,.ref-apply-card,.ref-quick-card,.detail-reference-page .share-card {
+  min-width:0!important;overflow:hidden!important;
+}
+.ref-stat b,.ref-overview-row b,.ref-elig-grid b,.ref-hero-summary b,
+.ref-detail-layout .link-list a span,.ref-quick-card b {
+  overflow-wrap:anywhere!important;word-break:normal!important;min-width:0!important;
+}
+.ref-detail-layout .link-list a {min-width:0!important;gap:10px!important}
+.ref-detail-layout .link-list a span {min-width:0!important}
+.ref-elig-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.related-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+.related-grid>button {min-width:0!important;overflow:hidden!important;border-radius:16px!important}
+.related-grid>button b {overflow-wrap:anywhere!important;line-height:1.35!important}
+.detail-reference-page .related {min-width:0!important}
+@media(max-width:1050px) {
+  .ref-stat-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .ref-detail-layout {grid-template-columns:minmax(0,1fr) 300px!important}
+  .related-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:800px) {
+  body>.job-detail-topbar {
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    min-height:66px!important;height:66px!important;
+  }
+  body>.job-detail-topbar .detail-head-inner {
+    width:calc(100% - 24px)!important;height:66px!important;min-height:66px!important;
+    grid-template-columns:auto minmax(0,1fr)!important;gap:10px!important;
+  }
+  body>.job-detail-topbar .back-btn {
+    height:42px!important;min-height:42px!important;padding:0 12px!important;
+    border-radius:14px!important;font-size:12px!important;gap:5px!important;
+  }
+  body>.job-detail-topbar .detail-home-brand {
+    justify-self:end!important;max-width:min(100%,230px)!important;gap:7px!important;
+    padding:5px 10px 5px 6px!important;border-radius:14px!important;
+  }
+  body>.job-detail-topbar .detail-home-brand .sk-logo {
+    width:46px!important;height:42px!important;max-width:46px!important;flex-basis:46px!important;
+  }
+  .detail-home-brand-copy b {font-size:9px!important}
+  .detail-home-brand-copy small {font-size:7px!important;letter-spacing:1.3px!important}
+  .detail-reference-page .detail-main {
+    width:calc(100% - 24px)!important;padding-top:82px!important;padding-bottom:38px!important;
+  }
+  .ref-hero {grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+  .ref-hero-copy,.ref-hero-art {min-width:0!important}
+  .ref-hero-art {width:100%!important}
+  .ref-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ref-detail-layout {grid-template-columns:minmax(0,1fr)!important}
+  .ref-detail-layout .detail-side {order:0!important}
+  .detail-reference-page .sticky {position:static!important;top:auto!important}
+  .ref-elig-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ref-overview-row {grid-template-columns:minmax(0,40%) minmax(0,60%)!important}
+  .related-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ref-hero-summary {max-width:calc(100% - 24px)!important}
+}
+@media(max-width:560px) {
+  body>.job-detail-topbar .detail-head-inner {width:calc(100% - 18px)!important;gap:7px!important}
+  body>.job-detail-topbar .back-btn {height:39px!important;min-height:39px!important;padding:0 9px!important;font-size:11px!important}
+  body>.job-detail-topbar .back-btn svg {width:16px!important;height:16px!important}
+  body>.job-detail-topbar .detail-home-brand {gap:5px!important;padding:4px 7px 4px 4px!important}
+  body>.job-detail-topbar .detail-home-brand .sk-logo {width:39px!important;height:38px!important;max-width:39px!important;flex-basis:39px!important}
+  .detail-home-brand-copy b {font-size:8px!important;letter-spacing:0!important}
+  .detail-home-brand-copy small {font-size:6px!important;letter-spacing:1.05px!important}
+  .detail-reference-page .detail-main {width:calc(100% - 18px)!important}
+  .detail-reference-page .breadcrumbs {font-size:9px!important;gap:5px!important;margin-bottom:11px!important}
+  .ref-hero {padding:13px!important;border-radius:17px!important;gap:11px!important}
+  .ref-hero h1 {font-size:clamp(21px,6vw,27px)!important;letter-spacing:-.6px!important;overflow-wrap:anywhere!important}
+  .ref-hero-art {height:190px!important;border-radius:14px!important}
+  .ref-hero-summary {left:7px!important;right:7px!important;bottom:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .ref-hero-summary div {min-width:0!important;padding:7px 4px 7px 24px!important}
+  .ref-hero-summary svg {left:5px!important;width:14px!important;height:14px!important}
+  .ref-hero-summary small {font-size:6px!important}
+  .ref-hero-summary b {font-size:7px!important;line-height:1.2!important}
+  .ref-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:7px!important;border-radius:15px!important}
+  .ref-stat {min-height:94px!important;padding:9px!important;border-radius:12px!important}
+  .ref-stat-icon {width:31px!important;height:31px!important;margin-bottom:5px!important}
+  .ref-stat-icon svg {width:17px!important;height:17px!important}
+  .ref-stat small {font-size:9px!important}
+  .ref-stat b {font-size:13px!important;line-height:1.25!important}
+  .ref-stat em {font-size:8px!important}
+  .ref-detail-layout {gap:9px!important}
+  .ref-detail-layout .info-block,.ref-apply-card,.ref-quick-card,.detail-reference-page .share-card {margin-bottom:10px!important;border-radius:13px!important}
+  .ref-detail-layout .block-title {height:45px!important;padding:0 12px!important}
+  .ref-detail-layout .block-title h2 {font-size:14px!important}
+  .ref-detail-layout .block-title svg {width:17px!important;height:17px!important}
+  .ref-overview {padding:0 7px!important}
+  .ref-overview-row {grid-template-columns:minmax(0,42%) minmax(0,58%)!important;min-height:37px!important;font-size:9px!important}
+  .ref-overview-row span,.ref-overview-row b {padding:7px 5px!important}
+  .ref-elig-grid {grid-template-columns:minmax(0,1fr)!important;gap:7px!important;padding:9px!important}
+  .ref-elig-grid>div {min-height:0!important;padding:10px!important;border-radius:10px!important}
+  .ref-elig-grid small {font-size:9px!important}
+  .ref-elig-grid b {font-size:10px!important}
+  .ref-detail-layout .link-list {padding:8px!important}
+  .ref-detail-layout .link-list a {padding:10px!important;margin-bottom:7px!important;border-radius:10px!important}
+  .ref-detail-layout .link-list a span {font-size:10px!important;gap:6px!important}
+  .ref-detail-layout .description {padding:12px!important;font-size:11px!important}
+  .ref-apply-card {padding:11px!important;min-height:160px!important}
+  .ref-apply-card h3 {font-size:15px!important}
+  .ref-quick-card {padding:10px!important}
+  .detail-reference-page .share-card {padding:10px!important}
+  .detail-reference-page .share-card>div {flex-wrap:wrap!important}
+  .detail-reference-page .share-card button {flex:1 1 auto!important;justify-content:center!important}
+  .related-grid {grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .detail-reference-page .related {margin-top:15px!important}
+}
+@media(max-width:360px) {
+  body>.job-detail-topbar .detail-home-brand-copy {display:none!important}
+  body>.job-detail-topbar .detail-home-brand {padding:3px!important}
+  body>.job-detail-topbar .detail-home-brand .sk-logo {width:43px!important;max-width:43px!important;flex-basis:43px!important}
+  .ref-stat-grid {grid-template-columns:minmax(0,1fr)!important}
+  .ref-hero-summary {position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:8px 0 0!important;max-width:100%!important}
+  .ref-hero-art {height:auto!important;min-height:170px!important;display:flex!important;flex-direction:column!important}
+  .ref-hero-art>img,.ref-art-placeholder {height:170px!important;flex:0 0 170px!important}
+  .ref-hero-summary div {min-height:48px!important}
+  .related-grid {grid-template-columns:minmax(0,1fr)!important}
+}
