@@ -569,3 +569,40 @@ body>.job-detail-topbar .detail-home-brand .sk-logo {
   .ref-hero-summary div {min-height:48px!important}
   .related-grid {grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* Resource detail header: nudge brand mark left and refine Resource Hub label spacing. */
+body>.job-detail-topbar .detail-home-brand{
+  transform:translateX(-12px)!important;
+}
+.detail-home-brand-copy{
+  gap:5px!important;
+  padding-right:2px!important;
+}
+.detail-home-brand-copy b{
+  letter-spacing:.42px!important;
+}
+.detail-home-brand-copy small{
+  letter-spacing:1.05px!important;
+  word-spacing:2px!important;
+}
+@media(max-width:800px){
+  body>.job-detail-topbar .detail-home-brand{
+    transform:translateX(-7px)!important;
+  }
+  .detail-home-brand-copy{gap:4px!important}
+  .detail-home-brand-copy b{letter-spacing:.18px!important}
+  .detail-home-brand-copy small{
+    letter-spacing:.82px!important;
+    word-spacing:1.5px!important;
+  }
+}
+@media(max-width:560px){
+  body>.job-detail-topbar .detail-home-brand{
+    transform:translateX(-5px)!important;
+  }
+  .detail-home-brand-copy small{
+    letter-spacing:.65px!important;
+    word-spacing:1px!important;
+  }
+}
