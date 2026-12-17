@@ -816,6 +816,10 @@ function JobDetail({
               }}
             >
               <Logo />
+              <span className="detail-home-brand-copy">
+                <b>SK DIGITAL SERVICE</b>
+                <small>RESOURCE HUB</small>
+              </span>
             </a>
           </div>
         </header>
